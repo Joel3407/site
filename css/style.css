@@ -35,7 +35,7 @@
   --shadow: 4px 4px 0 var(--color-ink);   /* solid, no blur = retro */
 
   --content-width: 52rem;       /* caps line length on wide screens */
-  --panel-width: 26rem;         /* width of the home page's left column */
+  --panel-width: 26rem;         /* width of the home page's menu column */
 }
 
 
@@ -137,8 +137,10 @@ main > section {
 @media (min-width: 48em) {
   .home__panel {
     width: var(--panel-width);
+    margin-inline: auto;          /* equal space both sides = centered */
     padding: var(--space-xl) var(--space-l);
-    border-right: var(--border);  /* the line that divides left from right */
+    /* A line on each side frames the column like a page in a binder */
+    border-inline: var(--border);
   }
 }
 

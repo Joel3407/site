@@ -22,4 +22,4 @@ After each milestone, add a section: files changed, the 3-5 HTML/CSS concepts us
 I work on two Arch-based laptops (Apollo: Omarchy, Neo: Arch + SwayFX), synced through this GitHub repo. Install packages with pacman; if a step needs sudo, give me the command to run instead of running it. Remind me to push at the end of a session.
 
 ## Structure
-index.html (home: a menu on the left), builds.html, writing.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.
+index.html (home: a centered menu column), builds.html, writing.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.

@@ -8,7 +8,7 @@
 - No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
 
 ## Pages
-- index.html: a menu on the left and nothing else (the right side is empty on wide screens for now). Name + one-line "I build X" headline, then the numbered menu: Builds, Writing, About, then Elsewhere: X, Substack, GitHub, Email. Footer.
+- index.html: a centered menu column and nothing else (framed by a line on each side on wide screens). Name + one-line "I build X" headline, then the numbered menu: Builds, Writing, About, then Elsewhere: X, Substack, GitHub, Email. Footer.
 - builds.html: photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
 - writing.html: latest posts (title, source X/Substack, date, link).
 - about.html: who I am, what I've built, where I've worked, skills, contact, quiet "Download as PDF" link.
@@ -57,4 +57,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 ## Status
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
 - M1 Skeleton: done (2026-12-02). index.html + about.html with placeholders, minimal css/style.css, `make serve`.
-- M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a left-hand menu; Builds and Writing moved to their own pages. Checked at 375px and 1440px.
+- M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a menu column (centered after M2 feedback); Builds and Writing moved to their own pages. Checked at 375px and 1440px.
