@@ -28,3 +28,16 @@ One section per milestone: what changed, the concepts used, and a small hand exe
 
 ### After M1: resume.html → about.html
 The site itself is the resume, so that word never shows up for visitors. `git mv resume.html about.html` renames the file while git keeps its history (`git log --follow about.html`). The home page section is now `#experience`, and the PDF link is a small `.meta` line on about.html (about.html, "Say hi" section).
+
+## M2 Design (black and white, retro)
+
+**Files changed:** css/style.css (rewritten), index.html (now just a menu), builds.html and writing.html (new), about.html, CLAUDE.md, docs/PLAN.md
+
+**Concepts**
+1. **Flexbox column with a pinned footer.** `.home__panel` is a `flex-direction: column` box at least as tall as the screen (`min-height: 100vh`), and `.home__footer { margin-top: auto }` (css/style.css:133) pushes the footer to the bottom.
+2. **Media query that changes layout.** Below 48em the menu fills the screen. Above it, `.home__panel` gets a fixed width and a right border (css/style.css:137), which is what makes it "the left side".
+3. **Pseudo-elements.** `.menu a::after` (css/style.css:218) adds the ▸ pointer with CSS alone (no extra HTML). It stays `visibility: hidden` until hover or focus.
+4. **`min()` for widths.** `.container` (css/style.css:116) is "full width minus 1rem each side, capped at 52rem" in one line. No padding means borders line up with the text.
+5. **Retro tricks in plain CSS.** `border-bottom: 4px double` (css/style.css:185) draws a double rule. `box-shadow: 4px 4px 0` with no blur gives the solid offset shadow on `.card` (css/style.css:256). `filter: grayscale(1)` keeps photos black and white.
+
+**Exercise:** In Neovim, open css/style.css and find `--shadow` in `:root`. Change it to `6px 6px 0 var(--color-ink)`, save, and reload builds.html. Then try the menu: change `.menu a::after`'s `content: "▸"` to `"<"` or `"*"`, save, and hover the home page links. Undo both with `u` when done.

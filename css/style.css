@@ -1,8 +1,11 @@
 /* =========================================================
    style.css — the site's only stylesheet.
    Order: variables, reset, base, layout, components, utilities.
-   M1 is deliberately plain: readable type and spacing only.
-   The real look arrives in M2.
+
+   Look (M2): black and white, clean, with a retro feel —
+   monospace type, hard-edged borders, solid offset shadows,
+   and links that invert (white on black) on hover/focus,
+   like a highlighted item in an old text menu.
    ========================================================= */
 
 
@@ -10,15 +13,16 @@
    Every color, font and spacing value lives here, so a redesign
    means changing this block, not hunting through the file. */
 :root {
-  --color-text: #1a1a1a;
+  /* Pure black on pure white: maximum contrast (21:1) */
+  --color-ink: #000;
+  --color-paper: #fff;
   --color-muted: #555;          /* still passes WCAG AA contrast on white */
-  --color-bg: #fff;
-  --color-border: #ddd;
-  --color-link: #0645ad;
-  --color-focus: #0645ad;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-size-base: 1.0625rem;  /* 17px: a touch larger reads better on phones */
+  /* System monospace fonts: retro feel with no web-font download.
+     Each OS picks the first one it has. */
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas,
+               "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --font-size-base: 1rem;
   --line-height: 1.6;
 
   --space-xs: 0.25rem;
@@ -27,8 +31,11 @@
   --space-l: 2rem;
   --space-xl: 3rem;
 
-  --content-width: 60rem;       /* caps line length on wide screens */
-  --radius: 4px;
+  --border: 2px solid var(--color-ink);
+  --shadow: 4px 4px 0 var(--color-ink);   /* solid, no blur = retro */
+
+  --content-width: 52rem;       /* caps line length on wide screens */
+  --panel-width: 26rem;         /* width of the home page's left column */
 }
 
 
@@ -44,7 +51,7 @@
 body,
 h1, h2, h3,
 p,
-ul {
+ol, ul {
   margin: 0;
 }
 
@@ -57,16 +64,16 @@ img {
 
 /* ---------- 3. Base ---------- */
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: var(--font-size-base);
   line-height: var(--line-height);
-  color: var(--color-text);
-  background: var(--color-bg);
+  color: var(--color-ink);
+  background: var(--color-paper);
 }
 
-h1 { font-size: 2rem;    line-height: 1.2; }
-h2 { font-size: 1.5rem;  line-height: 1.3; margin-bottom: var(--space-m); }
-h3 { font-size: 1.125rem; line-height: 1.4; }
+h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--space-m); }
+h3 { font-size: 1rem;    line-height: 1.4; }
 
 /* Vertical rhythm: space between consecutive siblings only,
    so the first and last items don't get stray margins. */
@@ -77,30 +84,66 @@ ul + p {
 }
 
 a {
-  color: var(--color-link);
+  color: var(--color-ink);
+  text-underline-offset: 0.2em;
+}
+
+/* Retro highlight: invert the colors instead of changing the link color */
+a:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-decoration: none;
 }
 
 /* :focus-visible shows the outline for keyboard users
-   but not on every mouse click. */
+   but not on every mouse click. Dashed fits the retro look. */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 2px dashed var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Selected text inverts too, so even selection matches the theme */
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 
 /* ---------- 4. Layout ---------- */
+/* Width is "full width minus 1rem each side, but never wider than
+   --content-width". No side padding, so borders line up with the text. */
 .container {
-  max-width: var(--content-width);
+  width: min(100% - 2 * var(--space-m), var(--content-width));
   margin-inline: auto;          /* centers the block horizontally */
-  padding-inline: var(--space-m);
 }
 
-main > section,
-main > nav {
+main > section {
   margin-top: var(--space-xl);
 }
 
-/* Mobile first: one column by default... */
+/* --- Home page: one column on phones, left panel on wide screens --- */
+.home__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-height: 100vh;            /* footer sits at the bottom of the screen */
+  padding: var(--space-l) var(--space-m);
+}
+
+.home__footer {
+  margin-top: auto;             /* in a flex column, auto margin pushes it down */
+}
+
+@media (min-width: 48em) {
+  .home__panel {
+    width: var(--panel-width);
+    padding: var(--space-xl) var(--space-l);
+    border-right: var(--border);  /* the line that divides left from right */
+  }
+}
+
+/* --- Card grid (builds page) ---
+   Mobile first: one column by default... */
 .card-grid {
   display: grid;
   gap: var(--space-l);
@@ -115,7 +158,7 @@ main > nav {
 
 /* ...three columns on wide screens */
 @media (min-width: 64em) {
-  #builds .card-grid {
+  .card-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -128,86 +171,141 @@ main > nav {
   position: absolute;
   left: var(--space-m);
   top: -3rem;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 .skip-link:focus {
   top: var(--space-m);
 }
 
-/* Hero */
-.hero {
-  padding-top: var(--space-xl);
+/* Home header: name with a double rule underneath, an old print trick */
+.home__header {
+  padding-bottom: var(--space-m);
+  border-bottom: 4px double var(--color-ink);
 }
-.hero__inner {
-  display: grid;
-  gap: var(--space-l);
-  align-items: center;
-}
-.hero__photo {
-  width: 100%;
-  max-width: 16rem;
-  border-radius: var(--radius);
-}
-/* .lead = the bigger intro line on the about page */
-.hero__tagline,
-.lead {
-  font-size: 1.25rem;
+.home__tagline {
+  margin-top: var(--space-s);
   color: var(--color-muted);
 }
-@media (min-width: 40em) {
-  .hero__inner {
-    grid-template-columns: 16rem 1fr;  /* photo left, text right */
-  }
+
+/* Small uppercase section labels ("MENU", "ELSEWHERE") */
+.label {
+  margin-bottom: var(--space-s);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
-/* Primary links: a wrapping row of links */
-.link-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-m);
+/* The menu: each link is a full-width row that inverts on hover/focus */
+.menu {
   padding: 0;
-  list-style: none;
+  list-style: none;             /* numbers are written in the HTML instead */
+  border-top: var(--border);
+}
+.menu li {
+  border-bottom: var(--border);
+}
+.menu a {
+  display: flex;                /* whole row is clickable, not just the word */
+  gap: var(--space-m);
+  padding: var(--space-s) var(--space-s);
+  text-decoration: none;
+}
+/* A ▸ pointer appears on the active row, like a cursor in a text menu */
+.menu a::after {
+  content: "▸";
+  margin-left: auto;            /* pushes the pointer to the far right */
+  visibility: hidden;
+}
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  visibility: visible;
+}
+.menu__num {
+  opacity: 0.6;
+}
+nav + nav {
+  margin-top: var(--space-l);
 }
 
-/* Cards (builds + writing) */
+/* Inner pages: "← Home", title, intro line */
+.page-header {
+  padding-top: var(--space-l);
+  padding-bottom: var(--space-l);
+  margin-bottom: var(--space-l);
+  border-bottom: 4px double var(--color-ink);
+}
+.page-header h1 {
+  margin-top: var(--space-m);
+}
+.lead {
+  margin-top: var(--space-s);
+  font-size: 1.125rem;
+  color: var(--color-muted);
+}
+
+/* Cards (builds): hard border + solid shadow */
 .card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border: var(--border);
+  box-shadow: var(--shadow);
   padding: var(--space-m);
+  background: var(--color-paper);
 }
 .card img {
   margin-bottom: var(--space-m);
+  border: var(--border);
+  filter: grayscale(1);         /* keeps every photo in black and white */
+}
+.card h2 {
+  margin-bottom: var(--space-s);
+  font-size: 1.125rem;
 }
 
-/* Experience roles (home page) */
-.role-list {
+/* Post list (writing): rows split by rules, like an index */
+.post-list {
   padding: 0;
-  list-style: none;
+  list-style: none;             /* the page header's double rule sits above it */
 }
-.role-list li + li {
-  margin-top: var(--space-m);
+.post-list li:first-child {
+  padding-top: 0;
+}
+.post-list li {
+  padding-block: var(--space-m);
+  border-bottom: var(--border);
 }
 
-/* About page */
-.about-header {
-  padding-top: var(--space-l);
-}
+/* About page entries */
 .entry + .entry {
   margin-top: var(--space-l);
+}
+.entry h3 + .meta {
+  margin-bottom: var(--space-s);
 }
 .entry ul {
   margin-top: var(--space-s);
 }
 
-/* Footer */
+/* Footer on inner pages */
 .site-footer {
   margin-top: var(--space-xl);
-  padding-block: var(--space-l);
-  border-top: 1px solid var(--color-border);
+  padding-bottom: var(--space-l);
+}
+.site-footer .container {
+  padding-top: var(--space-m);
+  border-top: var(--border);
 }
 
 
 /* ---------- 6. Utilities ---------- */
 .meta {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
 }

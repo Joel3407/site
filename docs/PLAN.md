@@ -4,16 +4,15 @@
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing (X, Substack): hand-curated link cards in V1. No X embeds.
-- Look: chosen in M2 from 3 mocked-up directions.
+- Look (M2): black and white, clean, retro polish: system monospace type, 2px black rules, double-rule dividers, solid offset shadows, links invert on hover. Joel chose one direction to build and tweak, instead of 3 mock-ups.
 - No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
 
-## index.html, top to bottom
-1. Hero: name, one-line "I build X" headline, photo
-2. Primary links: X, Substack, GitHub, email
-3. Builds: photo cards (image, title, one line, link) — hopper, 3D printers, ledger app, etc.
-4. Writing: latest post cards (title, source X/Substack, date, link)
-5. Experience: recent roles + skills, "More about me" link to about.html
-6. Footer / contact
+## Pages
+- index.html: a menu on the left and nothing else (the right side is empty on wide screens for now). Name + one-line "I build X" headline, then the numbered menu: Builds, Writing, About, then Elsewhere: X, Substack, GitHub, Email. Footer.
+- builds.html: photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
+- writing.html: latest posts (title, source X/Substack, date, link).
+- about.html: who I am, what I've built, where I've worked, skills, contact, quiet "Download as PDF" link.
+(Changed in M2: the original plan had all of this as sections on one long index.html.)
 
 ## Milestones
 
@@ -36,7 +35,7 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 ### M3 Content
 - Raw material is in inbox/ (photos, CV/work history, notes, links).
 - Write scripts/optimize-images.sh (photos to WebP, max 1600px wide) and run it into assets/img/.
-- Fill index.html and about.html with real content, in my voice (story, not CV bullets). Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
+- Fill index.html, builds.html, writing.html and about.html with real content, in my voice (story, not CV bullets). Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
 - Generate assets/files/joel-boese.pdf from about.html with headless Chromium.
 - List every remaining TODO JOEL before committing.
 
@@ -45,7 +44,7 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Ask me for my domain and registrar. Add the CNAME file, give me the exact DNS records (apex + www), wait for me to confirm DNS, then turn on HTTPS.
 
 ### M5 Polish
-- <title>, meta description, Open Graph + Twitter card tags, 1200x630 og-image.png for both pages.
+- <title>, meta description, Open Graph + Twitter card tags, 1200x630 og-image.png for every page.
 - Favicon (SVG + PNG fallback) matching the design.
 - Print stylesheet: about.html prints cleanly on 1-2 Letter pages (this is also what joel-boese.pdf is made from).
 - Lighthouse (mobile) on the live URL; fix until all four scores are 95+. Report before/after.
@@ -58,3 +57,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 ## Status
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
 - M1 Skeleton: done (2026-12-02). index.html + about.html with placeholders, minimal css/style.css, `make serve`.
+- M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a left-hand menu; Builds and Writing moved to their own pages. Checked at 375px and 1440px.
