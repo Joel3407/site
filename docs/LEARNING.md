@@ -25,3 +25,6 @@ One section per milestone: what changed, the concepts used, and a small hand exe
 5. **Images that don't jump** — `width`/`height` attributes plus `loading="lazy"` (index.html:44). The browser reserves space before the image loads, and skips loading it until you scroll near it.
 
 **Exercise:** In Neovim, open index.html and add a fourth build card by copying one `<article class="card">…</article>` block (in Normal mode: put the cursor on `<article`, `vat` selects the tag, `y` yanks, move below, `p` pastes). Change its title and alt text, run `make serve`, and resize the browser to see the grid reflow from 1 → 2 → 3 columns.
+
+### After M1: resume.html → about.html
+The site itself is the resume, so that word never shows up for visitors. `git mv resume.html about.html` renames the file while git keeps its history (`git log --follow about.html`). The home page section is now `#experience`, and the PDF link is a small `.meta` line on about.html (about.html, "Say hi" section).

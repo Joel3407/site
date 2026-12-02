@@ -5,13 +5,14 @@
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing (X, Substack): hand-curated link cards in V1. No X embeds.
 - Look: chosen in M2 from 3 mocked-up directions.
+- No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
 
 ## index.html, top to bottom
 1. Hero: name, one-line "I build X" headline, photo
 2. Primary links: X, Substack, GitHub, email
 3. Builds: photo cards (image, title, one line, link) — hopper, 3D printers, ledger app, etc.
 4. Writing: latest post cards (title, source X/Substack, date, link)
-5. Resume snapshot: recent roles + skills, link to resume.html
+5. Experience: recent roles + skills, "More about me" link to about.html
 6. Footer / contact
 
 ## Milestones
@@ -21,7 +22,7 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 
 ### M1 Skeleton
 - index.html with every section above, placeholder content (3 build cards, 4 post cards, 3 roles).
-- resume.html: full resume layout with placeholders and a "Download PDF" link to assets/files/resume.pdf.
+- about.html: About page (who I am, what I've built, experience, skills) in first person with placeholders, "← Home" link, and a small "Download as PDF" link to assets/files/joel-boese.pdf. (Originally built as resume.html; renamed after M1.)
 - Minimal CSS only: readable type and spacing, nothing decorative.
 - A one-line way to run a local server on port 8000 (Makefile `make serve` or a script); tell me how to use it.
 - Before committing, walk me through the file tree and HTML outline in plain words.
@@ -30,13 +31,13 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Build 3 genuinely different directions (type, color, layout, mood — not color swaps) as design/a.html, design/b.html, design/c.html, each a full copy of index.html with its own inline <style>. Avoid generic template looks.
 - Ask me for taste notes first if I haven't given any.
 - Describe each in one line, then STOP and let me pick. Don't pick for me.
-- After I pick: move the styles into css/style.css per CLAUDE.md, apply to index.html and resume.html, delete design/, check 375px and 1440px.
+- After I pick: move the styles into css/style.css per CLAUDE.md, apply to index.html and about.html, delete design/, check 375px and 1440px.
 
 ### M3 Content
-- Raw material is in inbox/ (photos, resume, notes, links).
+- Raw material is in inbox/ (photos, CV/work history, notes, links).
 - Write scripts/optimize-images.sh (photos to WebP, max 1600px wide) and run it into assets/img/.
-- Fill index.html and resume.html with real content. Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
-- Generate assets/files/resume.pdf from resume.html with headless Chromium.
+- Fill index.html and about.html with real content, in my voice (story, not CV bullets). Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
+- Generate assets/files/joel-boese.pdf from about.html with headless Chromium.
 - List every remaining TODO JOEL before committing.
 
 ### M4 Deploy
@@ -46,7 +47,7 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 ### M5 Polish
 - <title>, meta description, Open Graph + Twitter card tags, 1200x630 og-image.png for both pages.
 - Favicon (SVG + PNG fallback) matching the design.
-- Print stylesheet: resume.html prints cleanly on 1-2 Letter pages.
+- Print stylesheet: about.html prints cleanly on 1-2 Letter pages (this is also what joel-boese.pdf is made from).
 - Lighthouse (mobile) on the live URL; fix until all four scores are 95+. Report before/after.
 
 ## Later (don't build yet)
@@ -56,4 +57,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 
 ## Status
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
-- M1 Skeleton: done (2026-12-02). index.html + resume.html with placeholders, minimal css/style.css, `make serve`.
+- M1 Skeleton: done (2026-12-02). index.html + about.html with placeholders, minimal css/style.css, `make serve`.
