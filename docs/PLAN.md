@@ -56,3 +56,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 
 ## Status
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
+- M1 Skeleton: done (2026-12-02). index.html + resume.html with placeholders, minimal css/style.css, `make serve`.

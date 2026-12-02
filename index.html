@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on phones instead of showing a zoomed-out desktop view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joel Boese</title>
+  <meta name="description" content="Joel Boese — builds, writing and resume.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump past the header straight to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1. Hero -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <img class="hero__photo" src="assets/img/placeholder.svg"
+           alt="Portrait of Joel Boese" width="800" height="600">
+      <div>
+        <h1>Joel Boese</h1>
+        <p class="hero__tagline">I build [placeholder: one-line headline].</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Primary links. A <nav> because these are the main ways to reach Joel elsewhere -->
+    <nav class="container" aria-label="Primary links">
+      <ul class="link-list">
+        <li><a href="#">X</a></li>
+        <li><a href="#">Substack</a></li>
+        <li><a href="https://github.com/Joel3407">GitHub</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+      </ul>
+    </nav>
+
+    <!-- 3. Builds. aria-labelledby ties the section to its heading for screen readers -->
+    <section class="container" id="builds" aria-labelledby="builds-title">
+      <h2 id="builds-title">Builds</h2>
+      <div class="card-grid">
+        <article class="card">
+          <img src="assets/img/placeholder.svg" alt="Placeholder photo of the hopper"
+               width="800" height="600" loading="lazy">
+          <h3><a href="#">Hopper</a></h3>
+          <p>One line about what it is and why it was built.</p>
+        </article>
+        <article class="card">
+          <img src="assets/img/placeholder.svg" alt="Placeholder photo of the 3D printers"
+               width="800" height="600" loading="lazy">
+          <h3><a href="#">3D printers</a></h3>
+          <p>One line about what it is and why it was built.</p>
+        </article>
+        <article class="card">
+          <img src="assets/img/placeholder.svg" alt="Placeholder screenshot of the ledger app"
+               width="800" height="600" loading="lazy">
+          <h3><a href="#">Ledger app</a></h3>
+          <p>One line about what it is and why it was built.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Writing -->
+    <section class="container" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3><a href="#">Post title one</a></h3>
+          <!-- <time datetime> gives machines an exact date while humans read the friendly one -->
+          <p class="meta">Substack · <time datetime="2026-11-20">Nov 20, 2026</time></p>
+        </article>
+        <article class="card">
+          <h3><a href="#">Post title two</a></h3>
+          <p class="meta">X · <time datetime="2026-11-12">Nov 12, 2026</time></p>
+        </article>
+        <article class="card">
+          <h3><a href="#">Post title three</a></h3>
+          <p class="meta">Substack · <time datetime="2026-10-30">Oct 30, 2026</time></p>
+        </article>
+        <article class="card">
+          <h3><a href="#">Post title four</a></h3>
+          <p class="meta">X · <time datetime="2026-10-15">Oct 15, 2026</time></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Resume snapshot -->
+    <section class="container" id="resume" aria-labelledby="resume-title">
+      <h2 id="resume-title">Resume</h2>
+      <ul class="role-list">
+        <li>
+          <h3>Role title — Company</h3>
+          <p class="meta">2024 – present</p>
+        </li>
+        <li>
+          <h3>Role title — Company</h3>
+          <p class="meta">2021 – 2024</p>
+        </li>
+        <li>
+          <h3>Role title — Company</h3>
+          <p class="meta">2018 – 2021</p>
+        </li>
+      </ul>
+      <p><strong>Skills:</strong> Skill one, skill two, skill three, skill four.</p>
+      <p><a href="resume.html">Full resume →</a></p>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Get in touch: <a href="mailto:you@example.com">you@example.com</a></p>
+      <p class="meta">© 2026 Joel Boese</p>
+    </div>
+  </footer>
+</body>
+</html>

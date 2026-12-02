@@ -1,0 +1,219 @@
+/* =========================================================
+   style.css — the site's only stylesheet.
+   Order: variables, reset, base, layout, components, utilities.
+   M1 is deliberately plain: readable type and spacing only.
+   The real look arrives in M2.
+   ========================================================= */
+
+
+/* ---------- 1. Variables ----------
+   Every color, font and spacing value lives here, so a redesign
+   means changing this block, not hunting through the file. */
+:root {
+  --color-text: #1a1a1a;
+  --color-muted: #555;          /* still passes WCAG AA contrast on white */
+  --color-bg: #fff;
+  --color-border: #ddd;
+  --color-link: #0645ad;
+  --color-focus: #0645ad;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 1.0625rem;  /* 17px: a touch larger reads better on phones */
+  --line-height: 1.6;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+
+  --content-width: 60rem;       /* caps line length on wide screens */
+  --radius: 4px;
+}
+
+
+/* ---------- 2. Reset ----------
+   Small, modern reset: remove browser quirks we'd otherwise fight. */
+*,
+*::before,
+*::after {
+  /* width includes padding + border, which makes sizing predictable */
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3,
+p,
+ul {
+  margin: 0;
+}
+
+img {
+  display: block;   /* removes the small gap under inline images */
+  max-width: 100%;  /* images never overflow their container */
+  height: auto;     /* keeps the aspect ratio when width shrinks */
+}
+
+
+/* ---------- 3. Base ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1 { font-size: 2rem;    line-height: 1.2; }
+h2 { font-size: 1.5rem;  line-height: 1.3; margin-bottom: var(--space-m); }
+h3 { font-size: 1.125rem; line-height: 1.4; }
+
+/* Vertical rhythm: space between consecutive siblings only,
+   so the first and last items don't get stray margins. */
+p + p,
+p + ul,
+ul + p {
+  margin-top: var(--space-m);
+}
+
+a {
+  color: var(--color-link);
+}
+
+/* :focus-visible shows the outline for keyboard users
+   but not on every mouse click. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 4. Layout ---------- */
+.container {
+  max-width: var(--content-width);
+  margin-inline: auto;          /* centers the block horizontally */
+  padding-inline: var(--space-m);
+}
+
+main > section,
+main > nav {
+  margin-top: var(--space-xl);
+}
+
+/* Mobile first: one column by default... */
+.card-grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+/* ...two columns once there's room (40em ≈ 640px) */
+@media (min-width: 40em) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ...three columns on wide screens */
+@media (min-width: 64em) {
+  #builds .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ---------- 5. Components ---------- */
+
+/* Skip link: hidden off-screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: var(--space-m);
+  top: -3rem;
+}
+.skip-link:focus {
+  top: var(--space-m);
+}
+
+/* Hero */
+.hero {
+  padding-top: var(--space-xl);
+}
+.hero__inner {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+}
+.hero__photo {
+  width: 100%;
+  max-width: 16rem;
+  border-radius: var(--radius);
+}
+.hero__tagline {
+  font-size: 1.25rem;
+  color: var(--color-muted);
+}
+@media (min-width: 40em) {
+  .hero__inner {
+    grid-template-columns: 16rem 1fr;  /* photo left, text right */
+  }
+}
+
+/* Primary links: a wrapping row of links */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* Cards (builds + writing) */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+.card img {
+  margin-bottom: var(--space-m);
+}
+
+/* Resume roles */
+.role-list {
+  padding: 0;
+  list-style: none;
+}
+.role-list li + li {
+  margin-top: var(--space-m);
+}
+
+/* Resume page */
+.resume-header {
+  padding-top: var(--space-l);
+}
+.entry + .entry {
+  margin-top: var(--space-l);
+}
+.entry ul {
+  margin-top: var(--space-s);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-link);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-xl);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------- 6. Utilities ---------- */
+.meta {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
