@@ -36,7 +36,7 @@
   --shadow-l: 8px 8px 0 var(--color-ink); /* bigger version for the home card */
 
   --content-width: 52rem;       /* caps line length on wide screens */
-  --panel-width: 26rem;         /* width of the home page's menu column */
+  --panel-width: 34rem;         /* width of the home page's menu column */
 }
 
 
