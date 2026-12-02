@@ -33,6 +33,7 @@
 
   --border: 2px solid var(--color-ink);
   --shadow: 4px 4px 0 var(--color-ink);   /* solid, no blur = retro */
+  --shadow-l: 8px 8px 0 var(--color-ink); /* bigger version for the home card */
 
   --content-width: 52rem;       /* caps line length on wide screens */
   --panel-width: 26rem;         /* width of the home page's menu column */
@@ -121,7 +122,7 @@ main > section {
   margin-top: var(--space-xl);
 }
 
-/* --- Home page: one column on phones, left panel on wide screens --- */
+/* --- Home page: full screen on phones, a floating card on wide screens --- */
 .home__panel {
   display: flex;
   flex-direction: column;
@@ -135,12 +136,24 @@ main > section {
 }
 
 @media (min-width: 48em) {
+  /* The body becomes a full-screen grid whose only job is to put
+     the panel dead center, both across and down. */
+  .home {
+    display: grid;
+    place-items: center;        /* shorthand for centering on both axes */
+    min-height: 100vh;
+    padding: var(--space-xl) var(--space-m);
+  }
+
+  /* The panel itself: a box only as tall as its content, with a
+     full border and the solid shadow so it looks lifted off the page */
   .home__panel {
     width: var(--panel-width);
-    margin-inline: auto;          /* equal space both sides = centered */
-    padding: var(--space-xl) var(--space-l);
-    /* A line on each side frames the column like a page in a binder */
-    border-inline: var(--border);
+    min-height: 0;              /* undo the phone rule: no longer full height */
+    padding: var(--space-l);
+    border: var(--border);
+    box-shadow: var(--shadow-l);
+    background: var(--color-paper);
   }
 }
 
