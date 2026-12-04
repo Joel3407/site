@@ -23,3 +23,7 @@ I work on two Arch-based laptops (Apollo: Omarchy, Neo: Arch + SwayFX), synced t
 
 ## Structure
 index.html (home: a floating, centered menu card), builds.html, writing.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.
+
+## Syncing between machines (see docs/SYNC.md)
+- A SessionStart hook pulls from GitHub. If it prints a SYNC warning, deal with that before editing anything.
+- End every session with `bash scripts/sync.sh save "message"` so nothing is left on one laptop.
