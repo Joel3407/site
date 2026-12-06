@@ -197,7 +197,36 @@ body {
   padding: var(--space-xl) var(--pad);
 }
 
-/* The second screen: exactly one screen tall, with the card centered in it.
+/* The second screen: the About intro, one screen tall, box centered */
+.intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) var(--pad);
+}
+.intro__box {
+  width: min(100%, 60rem);
+  padding: var(--space-xl);
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+.intro__box h2 {
+  margin-bottom: var(--space-l);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);   /* big, but shrinks on phones */
+  line-height: 1.1;
+}
+.intro__text {
+  max-width: none;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.intro__box p + p {
+  margin-top: var(--space-xl);
+}
+
+/* The third screen: exactly one screen tall, with the card centered in it.
    Scrolling to the bottom lands the card in the middle of the window. */
 .stage {
   min-height: 100vh;
@@ -312,8 +341,9 @@ body {
   50% { border-color: transparent; }
 }
 
-/* Buttons: square, 1px ink border, transparent fill; hover inverts */
-.hero__scroll {
+/* Buttons: square, 1px ink border; hover inverts */
+.hero__scroll,
+.button {
   display: inline-block;
   min-height: 34px;
   padding: 5px 14px;
@@ -326,7 +356,8 @@ body {
   text-decoration: none;
   transition: background var(--fast), color var(--fast);
 }
-.hero__scroll:hover {
+.hero__scroll:hover,
+.button:hover {
   background: var(--ink);
   color: var(--bg);
 }

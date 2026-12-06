@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <!-- "home" lets the stylesheet center the menu card on this page only -->
 <body class="home">
@@ -16,10 +16,19 @@
   <!-- Screen one: a big greeting. The link jumps down to the card. -->
   <header class="hero">
     <p class="hero__greeting"><span class="hero__typed">hey there</span></p>
-    <a class="hero__scroll" href="#start">Scroll down <span aria-hidden="true">↓</span></a>
+    <a class="hero__scroll" href="#about">Scroll down <span aria-hidden="true">↓</span></a>
   </header>
 
-  <!-- Screen two: name, one line, then the menu -->
+  <!-- Screen two: a short intro (same words as the top of the About page) -->
+  <section class="intro" id="about" aria-labelledby="intro-title">
+    <div class="intro__box">
+      <h2 id="intro-title">About me</h2>
+      <p class="intro__text">Hi, I'm Joel. I build software and hardware projects I actually care about, and I'm turning that work into a personal brand: building in the open, writing about it, and filming the process.</p>
+      <p><a class="button" href="about.html">More about me <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Screen three: name, one line, then the menu -->
   <div class="stage" id="start">
   <div class="home__panel">
     <header class="home__header">
