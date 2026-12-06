@@ -204,20 +204,46 @@ html:has(body.home) {
   }
 }
 
-/* Sections slide in from the left as they scroll into view, in step with the
-   scroll itself (scroll up and they slide back out). This uses CSS
+/* Boxes, cards and rows slide in from the left as they scroll into view, in step
+   with the scroll itself (scroll up and they slide back out). Every page uses this. This uses CSS
    scroll-driven animations, which not every browser has yet, so it's wrapped
    in @supports: browsers without it just show the boxes normally. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .intro__box,
-    .home__panel {
+    .home__panel,
+    .page-header,
+    main.container > section,
+    .card,
+    .post-list li,
+    .site-footer .container {
       animation: rise linear both;
       animation-timeline: view();              /* progress follows the element's position in the window */
       animation-range: entry 0% entry 100%;    /* finishes exactly when it's fully on screen */
     }
   }
 }
+/* Moving between pages: the browser cross-fades the old page into the new one
+   (cross-document view transitions). Unsupported browsers just load the page
+   normally. The fade is short on purpose: quick enough to feel instant. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: .2s ease-in both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: .3s ease-out both slide-in-left;
+  }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-2rem); }
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateX(-60vw); }   /* starts well off the left edge */
   to   { opacity: 1; transform: none; }
