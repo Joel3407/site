@@ -36,7 +36,7 @@
   --shadow-l: 8px 8px 0 var(--color-ink); /* bigger version for the home card */
 
   --content-width: 52rem;       /* caps line length on wide screens */
-  --panel-width: 34rem;         /* width of the home page's menu column */
+  --panel-width: 56rem;         /* width of the home page card */
 }
 
 
@@ -170,6 +170,21 @@ main > section {
     border-block: var(--border);
     z-index: -1;                /* behind the card */
   }
+  /* Inside the card: Menu and Elsewhere sit side by side instead of
+     stacked, which makes the card wider and much shorter. */
+  .home main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+  .home .now {
+    grid-column: 1 / -1;        /* the Now line spans both columns */
+  }
+  .home nav + nav {
+    margin-top: 0;              /* no stacking gap: it's a column now */
+  }
+
   .home::before { top: 0; }
   .home::after  { bottom: 0; }
 
