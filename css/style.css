@@ -204,19 +204,15 @@ html:has(body.home) {
   }
 }
 
-/* Boxes, cards and rows slide in from the left as they scroll into view, in step
-   with the scroll itself (scroll up and they slide back out). Every page uses this. This uses CSS
+/* On the home page, the About box and the menu card slide in from the left as
+   they scroll into view, in step with the scroll itself (scroll up and they
+   slide back out). The other pages scroll normally. This uses CSS
    scroll-driven animations, which not every browser has yet, so it's wrapped
    in @supports: browsers without it just show the boxes normally. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .intro__box,
-    .home__panel,
-    .page-header,
-    main.container > section,
-    .card,
-    .post-list li,
-    .site-footer .container {
+    .home__panel {
       animation: rise linear both;
       animation-timeline: view();              /* progress follows the element's position in the window */
       animation-range: entry 0% entry 100%;    /* finishes exactly when it's fully on screen */
