@@ -197,16 +197,30 @@ body {
   padding: var(--space-xl) var(--pad);
 }
 
-/* The card: sits below the hero */
+/* The second screen: exactly one screen tall, with the card centered in it.
+   Scrolling to the bottom lands the card in the middle of the window. */
+.stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;          /* centers the card both across and down */
+  padding: var(--space-xl) 0;
+}
+
+/* The card: the main part of the site, so it's bigger than normal text.
+   Its inner sizes are in em, so they all scale with this one number. */
 .home__panel {
+  font-size: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: var(--space-l);
-  width: min(100% - 2 * var(--pad), var(--content-width));
-  margin: 0 auto var(--space-xl);
-  padding: var(--space-l);
+  width: min(100% - 2 * var(--pad), 1200px);
+  padding: var(--space-xl);
   border: 1px solid var(--ink);
   background: var(--panel);
+}
+.home__panel h1 {
+  font-size: 2.5rem;            /* rem ignores the card's font-size, so set it directly */
 }
 
 /* Menu and Elsewhere side by side on wide screens; stacked on phones,
@@ -330,7 +344,7 @@ body {
 /* Small uppercase mono labels ("MENU", "ELSEWHERE"): the signature detail */
 .label {
   margin-bottom: var(--space-m);
-  font: 400 11px/1.5 var(--mono);
+  font: 400 .6875em/1.5 var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -369,7 +383,7 @@ body {
   visibility: visible;
 }
 .menu__num {
-  font: 400 12px/24px var(--mono);
+  font: 400 .75em/2 var(--mono);
   font-variant-numeric: tabular-nums;   /* numbers are mono and tabular */
   color: var(--muted);
 }
@@ -379,7 +393,7 @@ body {
   flex-direction: column;
 }
 .menu__desc {
-  font-size: 13px;
+  font-size: .8125em;
   color: var(--muted);
 }
 /* On the inverted row, muted grey would be hard to read: inherit instead */
@@ -506,7 +520,7 @@ section ul {
   padding-bottom: var(--space-l);
 }
 .status {
-  font: 400 11px/1.5 var(--mono);
+  font: 400 .6875em/1.5 var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
