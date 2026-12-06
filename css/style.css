@@ -143,7 +143,35 @@ main > section {
     place-items: center;        /* shorthand for centering on both axes */
     min-height: 100vh;
     padding: var(--space-xl) var(--space-m);
+
+    /* Background character, in the spirit of 90s-2000s IBM/Sony print
+       and screen graphics: a halftone dot grid (like a printed manual)
+       with horizontal stripe bands at the top and bottom (see ::before/::after).
+       All pure CSS gradients, so no image files to download. */
+    background-color: var(--color-paper);
+    background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
+    background-size: 14px 14px;
   }
+
+  /* Stripe bands: thin black lines repeating every 8px, like the
+     horizontal-bar logos and scanline screens of that era. */
+  .home::before,
+  .home::after {
+    content: "";
+    position: fixed;            /* stays put while the page scrolls */
+    left: 0;
+    right: 0;
+    height: 3rem;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-ink) 0 4px,
+      var(--color-paper) 4px 8px
+    );
+    border-block: var(--border);
+    z-index: -1;                /* behind the card */
+  }
+  .home::before { top: 0; }
+  .home::after  { bottom: 0; }
 
   /* The panel itself: a box only as tall as its content, with a
      full border and the solid shadow so it looks lifted off the page */
@@ -259,6 +287,7 @@ main > section {
 
 /* "Now" line under the tagline */
 .now {
+  margin-bottom: var(--space-l);
   padding: var(--space-s);
   border: var(--border);
   border-style: dashed;
