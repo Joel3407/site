@@ -185,10 +185,10 @@ body {
   background-size: 52px 90px;   /* draws the 26x45 tile at double size */
 }
 
-/* The first screen: one screen tall (minus the header and strip), greeting in the middle */
+/* The first screen: exactly one screen tall, greeting in the middle */
 .hero {
-  min-height: calc(100vh - 100px);
-  min-height: calc(100svh - 100px);   /* "small viewport" height: accurate on phones with moving address bars */
+  min-height: 100vh;
+  min-height: 100svh;   /* "small viewport" height: accurate on phones with moving address bars */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -262,87 +262,6 @@ body {
 .skip-link:focus {
   top: var(--pad);
 }
-
-/* Site header: one row. A small solid orange square, the site name in
-   bold mono caps, and plain text links. The current page is bold with a
-   2px orange underline. */
-.site-header {
-  border-bottom: 1px solid var(--ink);
-  background: var(--panel);
-}
-.site-header .container {
-  display: flex;
-  flex-wrap: wrap;              /* on phones the links wrap onto a second line */
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--space-l);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  padding-block: var(--pad);
-  font: 600 14px var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-}
-.brand::before {                /* the small solid orange square */
-  content: "";
-  width: 10px;
-  height: 10px;
-  background: var(--orange);
-}
-.site-nav {
-  display: flex;
-  gap: var(--space-l);
-}
-.site-nav a {
-  padding-block: var(--pad) 10px;   /* 10px + the 2px border = 12px, matching .brand */
-  border-bottom: 2px solid transparent;
-  color: var(--ink);
-  text-decoration: none;
-}
-.site-nav a:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-.site-nav a[aria-current="page"] {
-  font-weight: 600;
-  border-bottom-color: var(--orange);
-}
-
-/* Spec strip: a 28px one-line bar under the header with a page code, the
-   page title, and two short stripes (orange and cyan). */
-.spec {
-  border-bottom: 1px solid var(--line);
-}
-.spec .container {
-  display: flex;
-  align-items: center;
-  gap: var(--pad);
-  height: 28px;
-  font: 12px var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.spec__title {
-  color: var(--ink);
-}
-.spec__stripes {
-  display: flex;
-  gap: var(--space-s);
-}
-.spec__stripes::before,
-.spec__stripes::after {
-  content: "";
-  width: 24px;
-  height: 4px;
-}
-.spec__stripes::before { background: var(--orange); }
-.spec__stripes::after  { background: var(--cyan); }
 
 /* The big greeting, in a panel so it stays readable over the hexagons */
 .hero__greeting {
@@ -501,6 +420,9 @@ nav + nav {
 /* Inner pages: title and intro line */
 .page-header {
   padding-top: var(--space-xl);
+}
+.page-header h1 {
+  margin-top: var(--pad);
 }
 .lead {
   margin-top: var(--space-m);
