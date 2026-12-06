@@ -4,11 +4,14 @@
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing (X, Substack): hand-curated link cards in V1. No X embeds.
-- Look (M2): black and white, clean, retro polish: system monospace type, 2px black rules, double-rule dividers, solid offset shadows, links invert on hover. Joel chose one direction to build and tweak, instead of 3 mock-ups.
+- Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
+- Look (M2b, current): "Japan tech, simple", from SITE-DESIGN-BRIEF.md. A plain site dressed as a 90s Japanese electronics spec sheet: Silver (light) and Night (dark) themes that follow the OS, self-hosted IBM Plex Sans + Mono (assets/fonts/), 1px lines, square corners, no shadows or gradients, orange as the one accent, cyan for focus, spaced-out uppercase mono labels, links invert on hover. Faint hexagon honeycomb background on every page.
+- Motion (M2b): the home page is three full-screen sections with snap scrolling. Boxes and cards slide in from the left in step with the scroll (CSS scroll-driven animations), and page changes use a short view transition. All of it is plain CSS, off for "reduce motion", and harmless where the browser doesn't support it. No JavaScript.
 - No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
 
 ## Pages
-- index.html: a floating menu card centered on the screen (full border + solid shadow on wide screens; full screen on phones), nothing else. Name + one-line "I build X" headline, then the numbered menu: Builds, Writing, About, then Elsewhere: X, Substack, GitHub, Email. Footer.
+- index.html: three full-screen sections. 1) a big typed "hey there" + "Scroll down" button. 2) "About me" intro with a "More about me" button. 3) the menu card, centered: name, one-line headline, a "Now" line, then Menu (Builds, Writing, About) and Elsewhere (X, Substack, GitHub, Email) side by side on wide screens. Status-line footer inside the card.
+- All pages: no top banner. Inner pages open with "← Home", sit in one bordered panel on the hexagon background, and end with a one-line status footer.
 - builds.html: photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
 - writing.html: latest posts (title, source X/Substack, date, link).
 - about.html: who I am, what I've built, where I've worked, skills, contact, quiet "Download as PDF" link.
@@ -31,6 +34,12 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Ask me for taste notes first if I haven't given any.
 - Describe each in one line, then STOP and let me pick. Don't pick for me.
 - After I pick: move the styles into css/style.css per CLAUDE.md, apply to index.html and about.html, delete design/, check 375px and 1440px.
+
+### M2c Background and aesthetic tweaks (next)
+- A better background to replace the plain hexagon honeycomb. Joel likes the 90s-2000s Sony / IBM era feel (black/white or silver, spec-sheet graphics) but wants original artwork, not real logos. Try a few options and let Joel pick; keep it light on the text, and fast (SVG or CSS, no big images).
+- A few other aesthetic tweaks, to be listed by Joel when we start (candidates already floated: a logo mark, Japanese accent labels such as 作品 for Builds, a theme toggle button, a "latest post" line on the home page).
+- Open items from M2b to check at the same time: 375px on every page, Night theme on every page, keyboard focus rings, and how the snap scrolling feels on a trackpad and in a short window.
+- Keep the rules from SITE-DESIGN-BRIEF.md: no rounded corners, shadows or gradients; orange only as an accent; both themes must keep 4.5:1 text contrast.
 
 ### M3 Content
 - Raw material is in inbox/ (photos, CV/work history, notes, links).
@@ -58,3 +67,5 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
 - M1 Skeleton: done (2026-12-02). index.html + about.html with placeholders, minimal css/style.css, `make serve`.
 - M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a floating centered menu card (after M2 feedback); Builds and Writing moved to their own pages. Checked at 375px and 1440px.
+- M2b Design refresh: done (2026-12-06), merged to main. "Japan tech, simple" look on all four pages, hexagon background, three-section scrolling home page, slide-in and page transitions. Added a "Builds: Locally hosted AI" card and filled the About page from Joel's notes.
+- M2c Background and tweaks: next.

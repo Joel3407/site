@@ -41,3 +41,17 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 5. **Retro tricks in plain CSS.** `border-bottom: 4px double` (css/style.css:185) draws a double rule. `box-shadow: 4px 4px 0` with no blur gives the solid offset shadow on `.card` (css/style.css:256). `filter: grayscale(1)` keeps photos black and white.
 
 **Exercise:** In Neovim, open css/style.css and find `--shadow` in `:root`. Change it to `6px 6px 0 var(--color-ink)`, save, and reload builds.html. Then try the menu: change `.menu a::after`'s `content: "▸"` to `"<"` or `"*"`, save, and hover the home page links. Undo both with `u` when done.
+
+## M2b Design refresh (Japan tech, simple)
+
+**Files changed:** css/style.css (rewritten), index.html (three sections), builds.html, writing.html, about.html (panel layout, status footer), assets/fonts/ (new), docs/PLAN.md
+
+**Concepts**
+1. **`@font-face` and self-hosted fonts.** The four `@font-face` rules (css/style.css:20-23) point at files in assets/fonts/, so the browser never asks another company's server for a font. `font-display: swap` shows text right away in a fallback font.
+2. **Themes with custom properties.** Silver is the default in `:root` (css/style.css:~34); Night overrides the same names under `@media (prefers-color-scheme: dark)` (css/style.css:69). Every rule just says `var(--bg)`, so the whole site flips with no other change.
+3. **Scroll snapping.** `scroll-snap-type: y mandatory` on `html` (css/style.css:192) plus `scroll-snap-align: start` and `scroll-snap-stop: always` on each section makes the page stop at every full-screen section.
+4. **Scroll-driven animation.** `animation-timeline: view()` (css/style.css:221) ties the `rise` animation (css/style.css:247) to how far an element has scrolled into the window, with no JavaScript. It sits inside `@supports` so browsers without it just skip it.
+5. **A color inside an SVG background.** A CSS variable can't reach inside an SVG in a `url("data:...")`, so each theme has its own `--hex` value with the line color written in (css/style.css:52 and :64).
+
+**Exercise:** In Neovim, open css/style.css, find `.stage` and change its `place-items: center` to `place-items: start`, then reload the home page and scroll to the bottom to see the card jump to the top of its screen. Then change `translateX(-60vw)` in `@keyframes rise` to `translateX(60vw)` and watch things arrive from the right. Undo both with `u`.
+
