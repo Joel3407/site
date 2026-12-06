@@ -185,6 +185,42 @@ body {
   background-size: 52px 90px;   /* draws the 26x45 tile at double size */
 }
 
+/* Snap scrolling: after a scroll, the page settles on the nearest section,
+   so you never rest on empty space between two sections. "mandatory"
+   means it always snaps; each section marks its top as a snap point. */
+html:has(body.home) {
+  scroll-snap-type: y mandatory;
+}
+.hero,
+.intro,
+.stage {
+  scroll-snap-align: start;
+}
+/* Smooth jumps for the "Scroll down" link, unless motion is reduced */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Sections fade up into place as they scroll into view. This uses CSS
+   scroll-driven animations, which not every browser has yet, so it's wrapped
+   in @supports: browsers without it just show the boxes normally. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro__box,
+    .home__panel {
+      animation: rise linear both;
+      animation-timeline: view();              /* progress follows the element's position in the window */
+      animation-range: entry 0% entry 70%;     /* finishes when 70% of it has scrolled in */
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* The first screen: exactly one screen tall, greeting in the middle */
 .hero {
   min-height: 100vh;
