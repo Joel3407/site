@@ -195,6 +195,7 @@ html:has(body.home) {
 .intro,
 .stage {
   scroll-snap-align: start;
+  scroll-snap-stop: always;     /* a fast flick can't fly past a section: it must stop at each one */
 }
 /* Smooth jumps for the "Scroll down" link, unless motion is reduced */
 @media (prefers-reduced-motion: no-preference) {
