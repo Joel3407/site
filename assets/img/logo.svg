@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" role="img" aria-labelledby="t">
+  <title id="t">Joel Boese logo: the letters J and B cut with horizontal stripes</title>
+  <!-- The stripe mask: white = visible, black lines = gaps every 8 units.
+       Slicing the letters this way gives the scanline / bar-logo feel. -->
+  <mask id="stripes" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="80">
+    <rect width="160" height="80" fill="#fff"/>
+    <path d="M0 8H160M0 16H160M0 24H160M0 32H160M0 40H160M0 48H160M0 56H160M0 64H160M0 72H160"
+          stroke="#000" stroke-width="2.5"/>
+  </mask>
+  <g mask="url(#stripes)" fill="none" stroke="#000" stroke-width="16">
+    <!-- J: stem that curves into a hook -->
+    <path d="M48 0V50Q48 72 26 72H4"/>
+    <!-- B: stem plus two bowls -->
+    <path d="M96 0V80"/>
+    <path d="M96 8H122A15 15 0 0 1 122 38H96"/>
+    <path d="M96 40H128A16 16 0 0 1 128 72H96"/>
+  </g>
+</svg>

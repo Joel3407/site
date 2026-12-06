@@ -227,6 +227,11 @@ main > section {
   padding-bottom: var(--space-m);
   border-bottom: 4px double var(--color-ink);
 }
+.home__logo {
+  width: 7rem;
+  height: auto;
+  margin-bottom: var(--space-m);
+}
 .home__tagline {
   margin-top: var(--space-s);
   color: var(--color-muted);
