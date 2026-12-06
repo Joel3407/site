@@ -178,9 +178,9 @@ main > section {
 }
 
 /* --- Home page: a big "hey there" screen first, then scroll down to the card --- */
-.home {
-  /* A faint hexagon honeycomb (see --hex in the variables). One small SVG
-     tile repeated by the browser, so there's no image file to download. */
+/* Every page gets a faint hexagon honeycomb (see --hex in the variables).
+   One small SVG tile repeated by the browser, so there's no image file to download. */
+body {
   background-image: var(--hex);
   background-size: 52px 90px;   /* draws the 26x45 tile at double size */
 }
@@ -508,16 +508,36 @@ nav + nav {
   color: var(--muted);
 }
 
-/* Space between the page title block and the content under it */
-.page-header + main {
+/* Inner pages: title block + content form one panel (like the home card),
+   so text stays readable over the hexagons. The header has the top/side
+   borders and the main area continues them down. */
+.page-header,
+main.container {
+  padding-inline: var(--space-l);
+  background: var(--panel);
+  border: 1px solid var(--ink);
+}
+.page-header {
   margin-top: var(--space-xl);
+  padding-bottom: var(--space-l);
+  border-bottom: 0;
+}
+.page-header + main {
+  display: flow-root;           /* stops the first section's top margin from escaping the panel */
+  padding-bottom: var(--space-l);
+  border-top: 0;
+}
+.site-footer .container {
+  padding: var(--pad) var(--space-l);
+  background: var(--panel);
+  border: 1px solid var(--ink);
 }
 
-/* Cards (builds): panel with a 1px ink border, no shadow */
+/* Cards (builds): lighter field inside the panel, 1px ink border, no shadow */
 .card {
   border: 1px solid var(--ink);
   padding: var(--pad);
-  background: var(--panel);
+  background: var(--field);
 }
 .card img {
   margin-bottom: var(--pad);
@@ -535,6 +555,7 @@ nav + nav {
   border-top: 1px solid var(--ink);
 }
 .post-list li {
+  max-width: none;              /* rules run the full width of the panel */
   padding-block: var(--pad);
   border-bottom: 1px solid var(--line);
 }
@@ -561,10 +582,6 @@ section ul {
 .site-footer {
   margin-top: var(--space-xl);
   padding-bottom: var(--space-l);
-}
-.site-footer .container {
-  padding-top: var(--pad);
-  border-top: 1px solid var(--ink);
 }
 .status {
   font: 400 11px/1.5 var(--mono);
