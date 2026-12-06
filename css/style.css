@@ -153,6 +153,14 @@ main > section {
     background-size: 52px 90px;   /* draws the 26x45 tile at double size */
   }
 
+  /* Slow drifting background. Moving it by exactly one tile (52px 90px)
+     makes the end look identical to the start, so the loop has no jump. */
+  @media (prefers-reduced-motion: no-preference) {
+    .home {
+      animation: drift 12s linear infinite;
+    }
+  }
+
   /* Inside the card: Menu and Elsewhere sit side by side instead of
      stacked, which makes the card wider and much shorter. */
   .home main {
@@ -179,6 +187,10 @@ main > section {
     box-shadow: var(--shadow-l);
     background: var(--color-paper);
   }
+}
+
+@keyframes drift {
+  to { background-position: 52px 90px; }
 }
 
 /* --- Card grid (builds page) ---
@@ -223,6 +235,32 @@ main > section {
   padding-bottom: var(--space-m);
   border-bottom: 4px double var(--color-ink);
 }
+/* Typewriter greeting: the box starts 0 wide and grows one character at a
+   time (steps(9) = 9 letters in "hey there"), while a border acts as a
+   blinking cursor. Only runs if the visitor hasn't asked for less motion. */
+.home__greeting {
+  display: inline-block;
+  margin-bottom: var(--space-s);
+  white-space: nowrap;          /* keep it on one line while it's being revealed */
+  overflow: hidden;             /* hides the letters that haven't "typed" yet */
+  box-sizing: content-box;      /* so the cursor border doesn't eat into the 9ch of text */
+  border-right: 2px solid var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home__greeting {
+    width: 0;
+    animation:
+      type 1s steps(9) 0.3s forwards,        /* forwards = stay at the end */
+      blink 0.8s step-end infinite;
+  }
+}
+@keyframes type {
+  to { width: 9ch; }            /* ch = width of one monospace character */
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
 .home__tagline {
   margin-top: var(--space-s);
   color: var(--color-muted);
