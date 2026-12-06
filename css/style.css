@@ -247,6 +247,26 @@ main > section {
 .menu__num {
   opacity: 0.6;
 }
+/* Title on the first line, small description underneath */
+.menu__text {
+  display: flex;
+  flex-direction: column;
+}
+.menu__desc {
+  font-size: 0.8rem;
+  opacity: 0.7;                 /* opacity (not a grey) so it stays readable when the row inverts */
+}
+
+/* "Now" line under the tagline */
+.now {
+  padding: var(--space-s);
+  border: var(--border);
+  border-style: dashed;
+}
+.now .label {
+  display: inline;
+  margin-right: var(--space-s);
+}
 nav + nav {
   margin-top: var(--space-l);
 }
