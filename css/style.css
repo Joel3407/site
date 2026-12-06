@@ -144,32 +144,15 @@ main > section {
     min-height: 100vh;
     padding: var(--space-xl) var(--space-m);
 
-    /* Background character, in the spirit of 90s-2000s IBM/Sony print
-       and screen graphics: a halftone dot grid (like a printed manual)
-       with horizontal stripe bands at the top and bottom (see ::before/::after).
-       All pure CSS gradients, so no image files to download. */
+    /* Background character: a honeycomb of hexagon outlines.
+       It's one small SVG tile (the shape of a hexagon plus one extra edge,
+       so copies join up seamlessly) repeated by the browser. Inline as a
+       data: URL, so there's no image file to download. %23 is "#" encoded. */
     background-color: var(--color-paper);
-    background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
-    background-size: 14px 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0L26 7.5V22.5L13 30L0 22.5V7.5ZM13 30V45' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 52px 90px;   /* draws the 26x45 tile at double size */
   }
 
-  /* Stripe bands: thin black lines repeating every 8px, like the
-     horizontal-bar logos and scanline screens of that era. */
-  .home::before,
-  .home::after {
-    content: "";
-    position: fixed;            /* stays put while the page scrolls */
-    left: 0;
-    right: 0;
-    height: 3rem;
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--color-ink) 0 4px,
-      var(--color-paper) 4px 8px
-    );
-    border-block: var(--border);
-    z-index: -1;                /* behind the card */
-  }
   /* Inside the card: Menu and Elsewhere sit side by side instead of
      stacked, which makes the card wider and much shorter. */
   .home main {
@@ -185,8 +168,6 @@ main > section {
     margin-top: 0;              /* no stacking gap: it's a column now */
   }
 
-  .home::before { top: 0; }
-  .home::after  { bottom: 0; }
 
   /* The panel itself: a box only as tall as its content, with a
      full border and the solid shadow so it looks lifted off the page */
