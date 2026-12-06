@@ -6,18 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <!-- "home" lets the stylesheet center the menu card on this page only -->
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- The left column: name, one line, then the menu. On wide screens the
-       right side is left empty on purpose (room to add something later). -->
-  <div class="home__panel">
+  <!-- Screen one: a big greeting. The link jumps down to the card. -->
+  <header class="hero">
+    <p class="hero__greeting"><span class="hero__typed">hey there</span></p>
+    <a class="hero__scroll" href="#start">Scroll down <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <!-- Screen two: name, one line, then the menu -->
+  <div class="home__panel" id="start">
     <header class="home__header">
-      <!-- Greeting that "types" itself out (CSS only, see .home__greeting) -->
-      <p class="home__greeting">hey there</p>
       <h1>Joel Boese</h1>
       <p class="home__tagline">I build cool software and hardware projects.</p>
     </header>

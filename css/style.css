@@ -36,7 +36,7 @@
   --shadow-l: 8px 8px 0 var(--color-ink); /* bigger version for the home card */
 
   --content-width: 52rem;       /* caps line length on wide screens */
-  --panel-width: 56rem;         /* width of the home page card */
+  --panel-width: 36rem;         /* max width of the home page card */
 }
 
 
@@ -122,75 +122,71 @@ main > section {
   margin-top: var(--space-xl);
 }
 
-/* --- Home page: full screen on phones, a floating card on wide screens --- */
+/* --- Home page: a big "hey there" screen first, then scroll down to the card ---
+   The body is a tall column: hero (one full screen) on top, card below. */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* centers the hero and the card horizontally */
+  font-size: 1.25rem;           /* scales up everything on this page that uses em/rem */
+
+  /* Background character: a honeycomb of hexagon outlines.
+     It's one small SVG tile (a hexagon plus one extra edge, so copies join
+     up seamlessly) repeated by the browser. Inline as a data: URL, so
+     there's no image file to download. %23 is "#" encoded. */
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0L26 7.5V22.5L13 30L0 22.5V7.5ZM13 30V45' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 52px 90px;   /* draws the 26x45 tile at double size */
+}
+
+/* Slow drifting background. Moving it by exactly one tile (52px 90px)
+   makes the end look identical to the start, so the loop has no jump. */
+@media (prefers-reduced-motion: no-preference) {
+  .home {
+    animation: drift 12s linear infinite;
+  }
+}
+@keyframes drift {
+  to { background-position: 52px 90px; }
+}
+
+/* The first screen: exactly one screen tall, greeting in the middle */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;           /* "small viewport" height: accurate on phones with moving address bars */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-l);
+  padding: var(--space-l) var(--space-m);
+}
+
+/* The card: slim and long, stacked menus, sits below the hero */
 .home__panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-l);
-  min-height: 100vh;            /* footer sits at the bottom of the screen */
-  padding: var(--space-l) var(--space-m);
+  width: 100%;
+  max-width: var(--panel-width);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-l);
+  border: var(--border);
+  box-shadow: var(--shadow-l);
+  background: var(--color-paper);
+}
+
+/* On phones the card goes edge to edge, with no side borders or shadow */
+@media (max-width: 47.99em) {
+  .home__panel {
+    margin-bottom: 0;
+    border-inline: 0;
+    box-shadow: none;
+  }
 }
 
 .home__footer {
-  margin-top: auto;             /* in a flex column, auto margin pushes it down */
-}
-
-@media (min-width: 48em) {
-  /* The body becomes a full-screen grid whose only job is to put
-     the panel dead center, both across and down. */
-  .home {
-    display: grid;
-    place-items: center;        /* shorthand for centering on both axes */
-    min-height: 100vh;
-    padding: var(--space-xl) var(--space-m);
-
-    /* Background character: a honeycomb of hexagon outlines.
-       It's one small SVG tile (the shape of a hexagon plus one extra edge,
-       so copies join up seamlessly) repeated by the browser. Inline as a
-       data: URL, so there's no image file to download. %23 is "#" encoded. */
-    background-color: var(--color-paper);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0L26 7.5V22.5L13 30L0 22.5V7.5ZM13 30V45' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
-    background-size: 52px 90px;   /* draws the 26x45 tile at double size */
-  }
-
-  /* Slow drifting background. Moving it by exactly one tile (52px 90px)
-     makes the end look identical to the start, so the loop has no jump. */
-  @media (prefers-reduced-motion: no-preference) {
-    .home {
-      animation: drift 12s linear infinite;
-    }
-  }
-
-  /* Inside the card: Menu and Elsewhere sit side by side instead of
-     stacked, which makes the card wider and much shorter. */
-  .home main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-l);
-    align-items: start;
-  }
-  .home .now {
-    grid-column: 1 / -1;        /* the Now line spans both columns */
-  }
-  .home nav + nav {
-    margin-top: 0;              /* no stacking gap: it's a column now */
-  }
-
-
-  /* The panel itself: a box only as tall as its content, with a
-     full border and the solid shadow so it looks lifted off the page */
-  .home__panel {
-    width: var(--panel-width);
-    min-height: 0;              /* undo the phone rule: no longer full height */
-    padding: var(--space-l);
-    border: var(--border);
-    box-shadow: var(--shadow-l);
-    background: var(--color-paper);
-  }
-}
-
-@keyframes drift {
-  to { background-position: 52px 90px; }
+  margin-top: var(--space-m);
 }
 
 /* --- Card grid (builds page) ---
@@ -235,19 +231,30 @@ main > section {
   padding-bottom: var(--space-m);
   border-bottom: 4px double var(--color-ink);
 }
-/* Typewriter greeting: the box starts 0 wide and grows one character at a
-   time (steps(9) = 9 letters in "hey there"), while a border acts as a
-   blinking cursor. Only runs if the visitor hasn't asked for less motion. */
-.home__greeting {
+/* The big greeting, in a white "window" so it stays readable over the hexagons */
+.hero__greeting {
+  padding: var(--space-m) var(--space-l);
+  border: var(--border);
+  box-shadow: var(--shadow-l);
+  background: var(--color-paper);
+  font-size: clamp(3rem, 13vw, 8rem);   /* scales with the screen, within limits */
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+/* Typewriter effect: this inner box starts 0 wide and grows one character
+   at a time (steps(9) = 9 letters in "hey there"), while its right border
+   blinks like a cursor. Only runs if the visitor hasn't asked for less motion. */
+.hero__typed {
   display: inline-block;
-  margin-bottom: var(--space-s);
+  box-sizing: content-box;      /* so the cursor border doesn't eat into the 9ch of text */
   white-space: nowrap;          /* keep it on one line while it's being revealed */
   overflow: hidden;             /* hides the letters that haven't "typed" yet */
-  box-sizing: content-box;      /* so the cursor border doesn't eat into the 9ch of text */
-  border-right: 2px solid var(--color-ink);
+  vertical-align: bottom;
+  border-right: 0.08em solid var(--color-ink);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home__greeting {
+  .hero__typed {
     width: 0;
     animation:
       type 1s steps(9) 0.3s forwards,        /* forwards = stay at the end */
@@ -261,6 +268,31 @@ main > section {
   50% { border-color: transparent; }
 }
 
+/* "Scroll down" link under the greeting; the arrow bobs gently */
+.hero__scroll {
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-paper);
+  border: var(--border);
+  text-decoration: none;
+}
+.hero__scroll:hover,
+.hero__scroll:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__scroll span {
+    display: inline-block;
+    animation: bob 1.2s ease-in-out infinite;
+  }
+}
+@keyframes bob {
+  50% { transform: translateY(0.3em); }
+}
+
+.home h1 {
+  font-size: 2.5rem;            /* rem ignores the .home scale-up, so set the bigger name size directly */
+}
 .home__tagline {
   margin-top: var(--space-s);
   color: var(--color-muted);
@@ -269,7 +301,7 @@ main > section {
 /* Small uppercase section labels ("MENU", "ELSEWHERE") */
 .label {
   margin-bottom: var(--space-s);
-  font-size: 0.75rem;
+  font-size: 0.75em;
   font-weight: normal;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -315,7 +347,7 @@ main > section {
   flex-direction: column;
 }
 .menu__desc {
-  font-size: 0.8rem;
+  font-size: 0.8em;
   opacity: 0.7;                 /* opacity (not a grey) so it stays readable when the row inverts */
 }
 
