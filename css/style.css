@@ -204,7 +204,8 @@ html:has(body.home) {
   }
 }
 
-/* Sections fade up into place as they scroll into view. This uses CSS
+/* Sections slide in from the left as they scroll into view, in step with the
+   scroll itself (scroll up and they slide back out). This uses CSS
    scroll-driven animations, which not every browser has yet, so it's wrapped
    in @supports: browsers without it just show the boxes normally. */
 @supports (animation-timeline: view()) {
@@ -213,12 +214,12 @@ html:has(body.home) {
     .home__panel {
       animation: rise linear both;
       animation-timeline: view();              /* progress follows the element's position in the window */
-      animation-range: entry 0% entry 70%;     /* finishes when 70% of it has scrolled in */
+      animation-range: entry 0% entry 100%;    /* finishes exactly when it's fully on screen */
     }
   }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(2rem); }
+  from { opacity: 0; transform: translateX(-60vw); }   /* starts well off the left edge */
   to   { opacity: 1; transform: none; }
 }
 
