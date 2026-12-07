@@ -55,3 +55,16 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 
 **Exercise:** In Neovim, open css/style.css, find `.stage` and change its `place-items: center` to `place-items: start`, then reload the home page and scroll to the bottom to see the card jump to the top of its screen. Then change `translateX(-60vw)` in `@keyframes rise` to `translateX(60vw)` and watch things arrive from the right. Undo both with `u`.
 
+
+## M2c Background and fluid scaling
+
+**Files changed:** css/style.css, index.html, builds.html, writing.html, about.html (only the `?v=` number), docs/PLAN.md
+
+**Concepts**
+1. **`mask-image` with an SVG.** `body::before` (css/style.css:200) is a box filled with one flat color; `mask-image: var(--pattern)` cuts the plane drawing out of it. The color comes from a CSS variable, so one SVG works in both themes (this replaced the three copies of `--hex`).
+2. **A fixed layer behind the page.** `position: fixed; inset: 0; z-index: -1` (css/style.css:200-210) pins the pattern to the window so it stays still while you scroll, and `pointer-events: none` lets clicks pass through it.
+3. **Several masks in one layer.** `body::after` (css/style.css:216) stacks seven masks (two rulers, four crop marks, the plane's side view) in a comma-separated `mask-image` list. `mask-position` and `mask-repeat` are lists in the same order.
+4. **`clamp()` for fluid sizing.** `html { font-size: clamp(100%, .8rem + .4vw, 1.25rem) }` (css/style.css:90) is "at least 16px, at most 20px, growing with the window in between".
+5. **rem units.** Spacing, widths and small text are in rem (css/style.css:26-42), so changing the one root size scales the whole site. A `@media (max-width: 40em)` rule hides the rulers on phones.
+
+**Exercise:** In Neovim, open css/style.css and find `html { font-size: ... }`. Change the `1.25rem` maximum to `2rem`, reload the home page, and widen the window to see everything grow. Then change `opacity: .8` in `body::before` to `.3` to fade the plane. Undo both with `u`.

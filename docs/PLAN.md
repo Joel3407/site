@@ -35,7 +35,7 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Describe each in one line, then STOP and let me pick. Don't pick for me.
 - After I pick: move the styles into css/style.css per CLAUDE.md, apply to index.html and about.html, delete design/, check 375px and 1440px.
 
-### M2c Background and aesthetic tweaks (next)
+### M2c Background and aesthetic tweaks (background + scaling done; tweaks pending)
 - A better background to replace the plain hexagon honeycomb. Joel likes the 90s-2000s Sony / IBM era feel (black/white or silver, spec-sheet graphics) but wants original artwork, not real logos. Try a few options and let Joel pick; keep it light on the text, and fast (SVG or CSS, no big images).
 - A few other aesthetic tweaks, to be listed by Joel when we start (candidates already floated: a logo mark, Japanese accent labels such as 作品 for Builds, a theme toggle button, a "latest post" line on the home page).
 - Open items from M2b to check at the same time: 375px on every page, Night theme on every page, keyboard focus rings, and how the snap scrolling feels on a trackpad and in a short window.
@@ -68,4 +68,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - M1 Skeleton: done (2026-12-02). index.html + about.html with placeholders, minimal css/style.css, `make serve`.
 - M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a floating centered menu card (after M2 feedback); Builds and Writing moved to their own pages. Checked at 375px and 1440px.
 - M2b Design refresh: done (2026-12-06), merged to main. "Japan tech, simple" look on all four pages, hexagon background, three-section scrolling home page, slide-in and page transitions. Added a "Builds: Locally hosted AI" card and filled the About page from Joel's notes.
-- M2c Background and tweaks: next.
+- M2c Background and scaling: done (2026-12-07). Joel tried three backgrounds and chose C, the "spec frame", then swapped its dot field for an original plane sketch (top view + side view) after the dots felt too busy; edge rulers and corner crop marks stay. Whole site now sizes in rem with a fluid root size, so it scales from phone to big monitor. Joel's own aesthetic tweaks: still to come after he has used the site.
