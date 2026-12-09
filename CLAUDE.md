@@ -1,6 +1,6 @@
 # Joel's personal site
 
-Personal brand site for Joel Boese: builds + writing + experience + links — a custom link-tree.
+Personal brand site for Joel Boese: builds + writing (on X) + experience + links — a custom link-tree.
 The site itself is the resume: the words "resume" and "CV" never appear in anything a visitor sees (visible text, page titles, link text, URLs, file names, anchors).
 Full plan and milestones: docs/PLAN.md. Read it before every task.
 
@@ -22,7 +22,7 @@ After each milestone, add a section: files changed, the 3-5 HTML/CSS concepts us
 I work on two Arch-based laptops (Apollo: Omarchy, Neo: Arch + SwayFX), synced through this GitHub repo. Install packages with pacman; if a step needs sudo, give me the command to run instead of running it. Remind me to push at the end of a session.
 
 ## Structure
-index.html (home: a floating, centered menu card), builds.html, writing.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.
+index.html (home: one calm column with a typed "hey there"), builds.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.
 
 ## Syncing between machines (see docs/SYNC.md)
 - A SessionStart hook pulls from GitHub. If it prints a SYNC warning, deal with that before editing anything.

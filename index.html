@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,8 +17,8 @@
     <a class="wordmark" href="index.html">Joel Boese</a>
     <nav class="site-nav" aria-label="Main">
       <a href="builds.html">Builds</a>
-      <a href="writing.html">Writing</a>
       <a href="about.html">About</a>
+      <a href="#">X <span aria-hidden="true">↗</span></a>  <!-- TODO JOEL: put your X profile URL here -->
     </nav>
   </header>
 
@@ -31,7 +31,7 @@
       <h1 class="hero__greeting" id="greeting"><span class="typed"><span class="typed__text">hey there</span></span></h1>
       <p class="lead rise" style="--i:14">I build cool software and hardware projects.</p>
       <!-- A quick "what's happening now" line. Update it by hand whenever the focus changes. -->
-      <p class="now rise" style="--i:15"><span class="label">Now</span>Setting up locally hosted AI.</p>
+      <p class="now rise" style="--i:15"><span class="label">Now</span>Building my Ledger app.</p>
     </section>
 
     <!-- A short intro (same words as the top of the About page) -->
@@ -48,12 +48,13 @@
         <li><a href="builds.html"><span class="contents__num">01</span>
           <span class="contents__title">Builds</span>
           <span class="contents__desc">Software and hardware projects</span></a></li>
-        <li><a href="writing.html"><span class="contents__num">02</span>
-          <span class="contents__title">Writing</span>
-          <span class="contents__desc">Notes on building in the open</span></a></li>
-        <li><a href="about.html"><span class="contents__num">03</span>
+        <li><a href="about.html"><span class="contents__num">02</span>
           <span class="contents__title">About</span>
           <span class="contents__desc">Who I am and what I'm up to</span></a></li>
+        <!-- Writing lives on X for now, so this one leaves the site. TODO JOEL: same X URL as the header. -->
+        <li><a href="#"><span class="contents__num">03</span>
+          <span class="contents__title">Writing <span aria-hidden="true">↗</span></span>
+          <span class="contents__desc">Posts and notes on X</span></a></li>
       </ol>
     </nav>
 
@@ -61,8 +62,6 @@
     <nav class="block rise" style="--i:18" aria-labelledby="elsewhere-title">
       <h2 class="label" id="elsewhere-title">Elsewhere</h2>
       <ul class="link-row">
-        <li><a href="#">X</a></li>
-        <li><a href="#">Substack</a></li>
         <li><a href="https://github.com/Joel3407">GitHub</a></li>
         <li><a href="mailto:joelboese@outlook.com">Email</a></li>
       </ul>

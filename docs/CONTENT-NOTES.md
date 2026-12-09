@@ -19,7 +19,7 @@ Now: "I build cool software and hardware projects."
 ✏️ ...
 
 ### "Now" line (what I'm doing right now, one sentence, update whenever)
-Now: "Setting up locally hosted AI."
+Now: "Building my Ledger app."
 ✏️ ...
 
 ### About-me intro (the big second screen, 2 to 3 sentences)
@@ -27,8 +27,8 @@ Now: "Hi, I'm Joel. I build software and hardware projects I actually care about
 ✏️ ...
 
 ### Links
-- X (URL): ...
-- Substack (URL): ...
+- X (URL), used for the "X" nav link and the "Writing" link on the home page: ...
+- Substack: not for now. Add it later with a Writing page.
 - GitHub: https://github.com/Joel3407
 - Email: joelboese@outlook.com
 - Anything else to add (YouTube? Instagram? LinkedIn?): ...
@@ -96,15 +96,8 @@ Now: "Hi, I'm Joel. I build software and hardware projects I actually care about
 
 ---
 
-## Writing (writing.html)
-
-### Intro line (what I write about)
-✏️ ...
-
-### Posts (newest first: title, where it's posted [X or Substack], date, link)
-✏️ ...
-
-If there are no posts yet, I'll put one honest line ("First posts coming soon") instead of fake ones.
+## Writing
+There is no Writing page for now. The "Writing" link on the home page and the "X" link in the header both go to my X profile (the URL is in Links above). A page comes back when Substack does.
 
 ---
 

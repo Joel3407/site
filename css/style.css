@@ -257,14 +257,19 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 /* --- Builds: one card per project, picture first --- */
 .card { padding-block: var(--space-l); border-top: 1px solid var(--line); }
 .card img { width: 100%; margin-bottom: 1.25rem; border: 1px solid var(--line); }
+/* Small green label above a card title ("Current project", "Up next").
+   The extra .card is needed to win over ".card p" below. */
+.card .card__tag {
+  margin-bottom: .35rem;
+  font-size: .85rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
 .card h2 { margin-bottom: .5rem; font-family: var(--serif); font-size: 2rem; }
 .card h2 a { text-decoration: none; }
 .card p { color: var(--muted); }
-
-/* --- Writing: a list of posts, newest first --- */
-.post-list li { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-.post-list li:first-child { border-top: 1px solid var(--line); }
-.post-list a { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
 
 /* --- About: one entry per job --- */
 .entry { padding-block: var(--space-m); }
