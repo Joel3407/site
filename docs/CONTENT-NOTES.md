@@ -27,7 +27,7 @@ Now: "Hi, I'm Joel. I build software and hardware projects I actually care about
 ✏️ ...
 
 ### Links
-- X (URL), used for the "X" nav link and the "Writing" link on the home page: ...
+- X (URL), used for the "X" link in the header and in Elsewhere on the home page: ...
 - Substack: not for now. Add it later with a Writing page.
 - GitHub: https://github.com/Joel3407
 - Email: joelboese@outlook.com
@@ -97,7 +97,7 @@ Now: "Hi, I'm Joel. I build software and hardware projects I actually care about
 ---
 
 ## Writing
-There is no Writing page for now. The "Writing" link on the home page and the "X" link in the header both go to my X profile (the URL is in Links above). A page comes back when Substack does.
+There is no Writing page for now. The "X" link in the header and in Elsewhere on the home page both go to my X profile (the URL is in Links above). A page comes back when Substack does.
 
 ---
 

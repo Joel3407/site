@@ -3,7 +3,7 @@
 ## Decisions
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
-- Writing: no Writing page for now (decided 2026-12-10). The header has an "X" link and the home Contents has "Writing", both going to Joel's X profile. No X embeds. Substack waits; a Writing page comes back with it (see Later).
+- Writing: no Writing page for now (decided 2026-12-10). The header has an "X" link and the home Elsewhere row has X, both going to Joel's X profile; the home Contents list is just Builds and About. No X embeds. Substack waits; a Writing page comes back with it (see Later).
 - Projects: Ledger app is the current project (Now line, first card "Current project"); self-hosted AI is next (card "Up next"). Update both when the focus changes.
 - Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
 - Look (M2d, current): "Editorial", chosen by Joel from three takes (A, B, C) on 2026-12-09. Cream/Scandinavian: warm paper (#F3EEE4), warm near-black ink, one forest-green accent (#46634D), hairline rules, lots of air, one narrow 40rem column. Newsreader (serif) for big words and stories, Hanken Grotesk (sans) for small labels and menus. Self-hosted in assets/fonts/. Light theme only: no dark mode. No background pattern. Replaces the M2b "Japan tech" look, its Plex fonts, the plane-sketch background and the Night theme. Sizes are in rem with a fluid root size (from M2c).
