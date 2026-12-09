@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Builds — Joel Boese</title>
   <meta name="description" content="Things Joel Boese has built.">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
-  <header class="container page-header">
-    <p><a href="index.html">← Home</a></p>
-    <h1>Builds</h1>
-    <p class="lead">[Placeholder: one line on what kind of things I make.]</p>
+  <header class="site-header container rise">
+    <a class="wordmark" href="index.html">Joel Boese</a>
+    <nav class="site-nav" aria-label="Main">
+      <!-- aria-current marks the page you are on (styled in the CSS, and announced by screen readers) -->
+      <a href="builds.html" aria-current="page">Builds</a>
+      <a href="writing.html">Writing</a>
+      <a href="about.html">About</a>
+    </nav>
   </header>
 
   <main id="main" class="container">
-    <div class="card-grid">
+    <header class="page-header rise" style="--i:1">
+      <h1>Builds</h1>
+      <p class="lead">[Placeholder: one line on what kind of things I make.]</p>
+    </header>
+
+    <div class="rise" style="--i:2">
       <article class="card">
         <img src="assets/img/placeholder.svg" alt="Placeholder photo of the hopper"
              width="800" height="600" loading="lazy">
@@ -46,10 +54,8 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p class="status">Online · Last updated Dec 06 2026 · © 2026 Joel Boese</p>
-    </div>
+  <footer class="site-footer container">
+    <p>© 2026 Joel Boese</p>
   </footer>
 </body>
 </html>

@@ -5,14 +5,16 @@
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing (X, Substack): hand-curated link cards in V1. No X embeds.
 - Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
-- Look (M2b, current): "Japan tech, simple", from SITE-DESIGN-BRIEF.md. A plain site dressed as a 90s Japanese electronics spec sheet: Silver (light) and Night (dark) themes that follow the OS, self-hosted IBM Plex Sans + Mono (assets/fonts/), 1px lines, square corners, no shadows or gradients, orange as the one accent, cyan for focus, spaced-out uppercase mono labels, links invert on hover. Faint hexagon honeycomb background on every page.
-- Motion (M2b): the home page is three full-screen sections with snap scrolling. Boxes and cards slide in from the left in step with the scroll (CSS scroll-driven animations), and page changes use a short view transition. All of it is plain CSS, off for "reduce motion", and harmless where the browser doesn't support it. No JavaScript.
+- Look (M2d, current): "Editorial", chosen by Joel from three takes (A, B, C) on 2026-12-09. Cream/Scandinavian: warm paper (#F3EEE4), warm near-black ink, one forest-green accent (#46634D), hairline rules, lots of air, one narrow 40rem column. Newsreader (serif) for big words and stories, Hanken Grotesk (sans) for small labels and menus. Self-hosted in assets/fonts/. Light theme only: no dark mode. No background pattern. Replaces the M2b "Japan tech" look, its Plex fonts, the plane-sketch background and the Night theme. Sizes are in rem with a fluid root size (from M2c).
+- Name: "Joel Boese" is the logo (a serif wordmark in the header of every page). The home page's big headline is just "hey there", so the name isn't shouted twice.
+- Motion (M2d): calm. A slow fade-and-rise when a page loads, staggered with a `--i` custom property, plus gentle hover states. No snap scrolling, no slide-ins, no page transitions. All of it is off under "reduce motion". No JavaScript.
+- Taken from Takes B and C, for possible later use: B's photo-led tiles (for builds with real photos), C's hand-drawn line.
 - No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
 
 ## Pages
-- index.html: three full-screen sections. 1) a big typed "hey there" + "Scroll down" button. 2) "About me" intro with a "More about me" button. 3) the menu card, centered: name, one-line headline, a "Now" line, then Menu (Builds, Writing, About) and Elsewhere (X, Substack, GitHub, Email) side by side on wide screens. Status-line footer inside the card.
-- All pages: no top banner. Inner pages open with "← Home", sit in one bordered panel on the hexagon background, and end with a one-line status footer.
-- builds.html: photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
+- index.html: one calm scrolling page in one column. Header with the "Joel Boese" logo and a Builds / Writing / About nav. Then a big "hey there", the one-line tagline, a "Now" line, an About intro with a "More about me" link, a numbered Contents menu (Builds, Writing, About), and an Elsewhere row (X, Substack, GitHub, Email).
+- All pages: the same header (logo + nav, the current page marked), the title and a one-line intro, and a plain "© 2026 Joel Boese" footer. No "← Home" link (the logo is the way home) and no status line.
+- builds.html: a stack of photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
 - writing.html: latest posts (title, source X/Substack, date, link).
 - about.html: who I am, what I've built, where I've worked, skills, contact, quiet "Download as PDF" link.
 (Changed in M2: the original plan had all of this as sections on one long index.html.)
@@ -35,11 +37,12 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Describe each in one line, then STOP and let me pick. Don't pick for me.
 - After I pick: move the styles into css/style.css per CLAUDE.md, apply to index.html and about.html, delete design/, check 375px and 1440px.
 
-### M2c Background and aesthetic tweaks (background + scaling done; tweaks pending)
-- A better background to replace the plain hexagon honeycomb. Joel likes the 90s-2000s Sony / IBM era feel (black/white or silver, spec-sheet graphics) but wants original artwork, not real logos. Try a few options and let Joel pick; keep it light on the text, and fast (SVG or CSS, no big images).
-- A few other aesthetic tweaks, to be listed by Joel when we start (candidates already floated: a logo mark, Japanese accent labels such as 作品 for Builds, a theme toggle button, a "latest post" line on the home page).
-- Open items from M2b to check at the same time: 375px on every page, Night theme on every page, keyboard focus rings, and how the snap scrolling feels on a trackpad and in a short window.
-- Keep the rules from SITE-DESIGN-BRIEF.md: no rounded corners, shadows or gradients; orange only as an accent; both themes must keep 4.5:1 text contrast.
+### M2c Background and aesthetic tweaks (replaced by M2d)
+The plane-sketch background and the spec-sheet look were replaced in M2d. Fluid rem scaling was kept. The tweak ideas that are still open went to "Later".
+
+### M2d Redesign: cream / Scandinavian (done)
+Joel wanted the brand to feel aesthetic rather than "tech". Built three takes (A Editorial, B Gallery, C Linen and oak) as design/a.html, b.html, c.html. Joel picked A and asked for "hey there" instead of his name as the headline, with the name as the logo. Applied to all four pages, then design/ and the Plex fonts were deleted.
+Still open (small): Joel's further tweaks after living with it; 375px/1440px were checked on all four pages, keyboard focus rings and text contrast (all at least 4.97:1) were checked, and "resume"/"CV" appear nowhere.
 
 ### M3 Content
 - Raw material is in inbox/ (photos, CV/work history, notes, links).
@@ -59,6 +62,8 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - Lighthouse (mobile) on the live URL; fix until all four scores are 95+. Report before/after.
 
 ## Later (don't build yet)
+- Ideas floated in M2c, not used in M2d: a Japanese accent label such as 作品 for Builds, a theme toggle button (only if a dark mode ever comes back), a "latest post" line on the home page.
+- Photo-led build tiles (from take B) once there are real photos.
 - Substack auto-feed: daily GitHub Action reads <name>.substack.com/feed into data/posts.json; Writing section renders the latest few.
 - Project pages in work/ (hopper first).
 - Cookie-free analytics (Cloudflare Web Analytics).
@@ -69,3 +74,4 @@ git init (if needed), .gitignore with inbox/, create PUBLIC GitHub repo "site" w
 - M2 Design: done (2026-12-02). One direction (black/white retro) per Joel's notes; home is a floating centered menu card (after M2 feedback); Builds and Writing moved to their own pages. Checked at 375px and 1440px.
 - M2b Design refresh: done (2026-12-06), merged to main. "Japan tech, simple" look on all four pages, hexagon background, three-section scrolling home page, slide-in and page transitions. Added a "Builds: Locally hosted AI" card and filled the About page from Joel's notes.
 - M2c Background and scaling: done (2026-12-07). Joel tried three backgrounds and chose C, the "spec frame", then swapped its dot field for an original plane sketch (top view + side view) after the dots felt too busy; edge rulers and corner crop marks stay. Whole site now sizes in rem with a fluid root size, so it scales from phone to big monitor. Joel's own aesthetic tweaks: still to come after he has used the site.
+- M2d Redesign: done (2026-12-09). Cream "Editorial" look (take A) on all four pages; the name is the logo and the home headline is "hey there". Light theme only. Old spec-sheet look, Plex fonts, background and Night theme removed. Next: M3 Content (Joel fills docs/CONTENT-NOTES.md and drops photos in inbox/).

@@ -6,71 +6,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
-<!-- "home" lets the stylesheet center the menu card on this page only -->
-<body class="home">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
-  <!-- Screen one: a big greeting. The link jumps down to the card. -->
-  <header class="hero">
-    <p class="hero__greeting"><span class="hero__typed">hey there</span></p>
-    <a class="hero__scroll" href="#about">Scroll down <span aria-hidden="true">↓</span></a>
+  <!-- The name lives here, as the logo. The same header sits on every page.
+       "rise" + --i is the slow fade-in; a higher --i arrives later. -->
+  <header class="site-header container rise">
+    <a class="wordmark" href="index.html">Joel Boese</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="builds.html">Builds</a>
+      <a href="writing.html">Writing</a>
+      <a href="about.html">About</a>
+    </nav>
   </header>
 
-  <!-- Screen two: a short intro (same words as the top of the About page) -->
-  <section class="intro" id="about" aria-labelledby="intro-title">
-    <div class="intro__box">
-      <h2 id="intro-title">About me</h2>
-      <p class="intro__text">Hi, I'm Joel. I build software and hardware projects I actually care about, and I'm turning that work into a personal brand: building in the open, writing about it, and filming the process.</p>
-      <p><a class="button" href="about.html">More about me <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
+  <main id="main" class="container">
+    <!-- The greeting is the page's one h1 -->
+    <section class="hero" aria-labelledby="greeting">
+      <h1 class="hero__greeting rise" id="greeting" style="--i:1">hey there</h1>
+      <p class="lead rise" style="--i:2">I build cool software and hardware projects.</p>
+      <!-- A quick "what's happening now" line. Update it by hand whenever the focus changes. -->
+      <p class="now rise" style="--i:3"><span class="label">Now</span>Setting up locally hosted AI.</p>
+    </section>
 
-  <!-- Screen three: name, one line, then the menu -->
-  <div class="stage" id="start">
-  <div class="home__panel">
-    <header class="home__header">
-      <h1>Joel Boese</h1>
-      <p class="home__tagline">I build cool software and hardware projects.</p>
-    </header>
+    <!-- A short intro (same words as the top of the About page) -->
+    <section class="block prose rise" style="--i:4" aria-labelledby="intro-title">
+      <h2 class="label" id="intro-title">About</h2>
+      <p>Hi, I'm Joel. I build software and hardware projects I actually care about, and I'm turning that work into a personal brand: building in the open, writing about it, and filming the process.</p>
+      <p class="more"><a href="about.html">More about me <span aria-hidden="true">→</span></a></p>
+    </section>
 
-    <main id="main">
-      <!-- A quick "what's happening now" line, so the card feels alive.
-           Update it by hand whenever the focus changes. -->
-      <p class="now"><span class="label">Now</span> Setting up locally hosted AI.</p>
+    <!-- Pages on this site, laid out like a table of contents -->
+    <nav class="block rise" style="--i:5" aria-labelledby="contents-title">
+      <h2 class="label" id="contents-title">Contents</h2>
+      <ol class="contents">
+        <li><a href="builds.html"><span class="contents__num">01</span>
+          <span class="contents__title">Builds</span>
+          <span class="contents__desc">Software and hardware projects</span></a></li>
+        <li><a href="writing.html"><span class="contents__num">02</span>
+          <span class="contents__title">Writing</span>
+          <span class="contents__desc">Notes on building in the open</span></a></li>
+        <li><a href="about.html"><span class="contents__num">03</span>
+          <span class="contents__title">About</span>
+          <span class="contents__desc">Who I am and what I'm up to</span></a></li>
+      </ol>
+    </nav>
 
-      <!-- Pages on this site -->
-      <nav aria-labelledby="menu-site">
-        <h2 class="label" id="menu-site">Menu</h2>
-        <ol class="menu">
-          <li><a href="builds.html"><span class="menu__num">01</span>
-            <span class="menu__text">Builds <span class="menu__desc">Software and hardware projects</span></span></a></li>
-          <li><a href="writing.html"><span class="menu__num">02</span>
-            <span class="menu__text">Writing <span class="menu__desc">Notes on building in the open</span></span></a></li>
-          <li><a href="about.html"><span class="menu__num">03</span>
-            <span class="menu__text">About <span class="menu__desc">Who I am and what I'm up to</span></span></a></li>
-        </ol>
-      </nav>
+    <!-- Places elsewhere -->
+    <nav class="block rise" style="--i:6" aria-labelledby="elsewhere-title">
+      <h2 class="label" id="elsewhere-title">Elsewhere</h2>
+      <ul class="link-row">
+        <li><a href="#">X</a></li>
+        <li><a href="#">Substack</a></li>
+        <li><a href="https://github.com/Joel3407">GitHub</a></li>
+        <li><a href="mailto:joelboese@outlook.com">Email</a></li>
+      </ul>
+    </nav>
+  </main>
 
-      <!-- Places elsewhere. The ↗ is decorative, so aria-hidden keeps screen
-           readers from announcing "north east arrow" after every link. -->
-      <nav aria-labelledby="menu-elsewhere">
-        <h2 class="label" id="menu-elsewhere">Elsewhere</h2>
-        <ol class="menu" start="4">
-          <li><a href="#"><span class="menu__num">04</span> X <span aria-hidden="true">↗</span></a></li>
-          <li><a href="#"><span class="menu__num">05</span> Substack <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Joel3407"><span class="menu__num">06</span> GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="mailto:joelboese@outlook.com"><span class="menu__num">07</span> Email <span aria-hidden="true">↗</span></a></li>
-        </ol>
-      </nav>
-    </main>
-
-    <footer class="home__footer">
-      <p class="status">Online · Last updated Dec 06 2026 · © 2026 Joel Boese</p>
-    </footer>
-  </div>
-  </div>
+  <footer class="site-footer container">
+    <p>© 2026 Joel Boese</p>
+  </footer>
 </body>
 </html>

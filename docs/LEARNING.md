@@ -68,3 +68,17 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 5. **rem units.** Spacing, widths and small text are in rem (css/style.css:26-42), so changing the one root size scales the whole site. A `@media (max-width: 40em)` rule hides the rulers on phones.
 
 **Exercise:** In Neovim, open css/style.css and find `html { font-size: ... }`. Change the `1.25rem` maximum to `2rem`, reload the home page, and widen the window to see everything grow. Then change `opacity: .8` in `body::before` to `.3` to fade the plane. Undo both with `u`.
+
+
+## M2d Redesign (cream, Scandinavian, "Editorial")
+
+**Files changed:** css/style.css (rewritten), index.html, builds.html, writing.html, about.html (new shared header with the name as a logo, new classes, no status footer), assets/fonts/ (Newsreader + Hanken Grotesk in, IBM Plex out), docs/PLAN.md. The `design/` folder with the three takes was deleted after you picked A.
+
+**Concepts**
+1. **`min()` for a page width.** `.container` (css/style.css:93) is `width: min(100% - 2 * var(--gutter), var(--col))`: "the full window minus a gutter each side, but never wider than 40rem". It uses width instead of padding so the header and footer rules end exactly where the text does.
+2. **`clamp()` twice, for two jobs.** The root size (css/style.css:62) makes the whole site grow with the window, and the huge greeting (css/style.css:161) has its own `clamp(3.75rem, 15vw, 7rem)` so "hey there" fills a 1440px screen but still fits a 375px phone.
+3. **Small caps for labels.** `.label` (css/style.css:143) uses `font-variant-caps: all-small-caps` plus `letter-spacing`. That one pair of lines is most of the "magazine" look.
+4. **`aria-current="page"` as a style hook.** The nav link for the page you are on carries the attribute in the HTML, and `.site-nav a[aria-current="page"]` (css/style.css:135) colors it. Screen readers also announce it, so one attribute does two jobs.
+5. **A staggered fade-in with one custom property.** `@keyframes rise` (css/style.css:258) and `.rise` (css/style.css:262) animate opacity and a small slide. Each element sets its own `--i` in the HTML (`style="--i:2"`), and `animation-delay: calc(var(--i) * 110ms)` makes them arrive one after another. The `prefers-reduced-motion` block (css/style.css:268) turns it all off for people who ask their system for less motion.
+
+**Exercise:** In Neovim, open css/style.css and go to line 262 (`:262`). Change `110ms` in the `animation-delay` to `400ms` and reload the home page to see the slow, staggered arrival. Then go to `:46` and change the `--ease` curve to `linear` and compare how it feels. Finally, at `:219`, delete `font-style: italic;` to see the menu hover without the italic. Undo all three with `u`.

@@ -2,12 +2,10 @@
    style.css — the site's only stylesheet.
    Order: variables, reset, base, layout, components, utilities.
 
-   Look: "Japan tech, simple" (from SITE-DESIGN-BRIEF.md).
-   A plain, fast website dressed as a 90s Japanese consumer-
-   electronics spec sheet: hard 1px lines, square corners,
-   spaced-out uppercase mono labels, silver + orange + cyan.
-   Rules of the look: no rounded corners, no shadows, no
-   gradients. Things invert (dark on light) on hover.
+   Look: "Editorial", a small Nordic magazine. Warm paper,
+   a serif for big words, a plain sans for small ones, one
+   forest-green accent, hairline rules, lots of air.
+   No background pattern: the calm comes from type and space.
    ========================================================= */
 
 
@@ -17,710 +15,257 @@
 
 /* Fonts are self-hosted (assets/fonts/), so no third-party requests.
    font-display: swap shows text immediately in a fallback font. */
-@font-face { font-family: "Plex Sans"; font-weight: 400;     font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Plex Sans"; font-weight: 600 700; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Plex Mono"; font-weight: 400;     font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Plex Mono"; font-weight: 600 700; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url("../assets/fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url("../assets/fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url("../assets/fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); }
 
 :root {
-  --fs: 1rem;            /* body text = the root size, which grows with the screen (see html below) */
-  --pad: .75rem;         /* padding inside blocks (rem, so spacing scales with the text) */
-  --space-s: .25rem;     /* spacing is always a multiple of .25rem (4px at the base size) */
-  --space-m: .5rem;
-  --space-l: 1rem;
-  --space-xl: 2rem;
-  --fast: .1s;           /* the only transition speed on the site */
-  --font: "Plex Sans", "Noto Sans CJK JP", system-ui, sans-serif;
-  --mono: "Plex Mono", "Noto Sans Mono CJK JP", ui-monospace, "DejaVu Sans Mono", monospace;
+  /* Colors. Contrast on --bg: ink 12.8:1, muted 5.4:1, accent 5.8:1 (all pass 4.5:1). */
+  --bg: #F3EEE4;       /* warm paper */
+  --ink: #2B2723;      /* warm near-black, never pure #000 */
+  --muted: #675F55;    /* secondary text */
+  --line: #D6CDBB;     /* hairlines */
+  --accent: #46634D;   /* muted forest: the one accent */
 
-  /* Background drawing, used as a mask (see body::before): a top-view line
-     sketch of a WWII fighter plane, like a page from an old design notebook.
-     Original artwork, drawn by hand as SVG paths: fuselage, elliptical wings,
-     tailplane, canopy, a drafting centre line and dimension lines. Only the
-     shape matters here; the color comes from --disabled, so one SVG works
-     in both themes. */
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='760' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M740 380 C725 366 700 355 650 353 L500 352 C400 352 300 365 120 377 L120 383 C300 395 400 408 500 408 L650 407 C700 405 725 394 740 380 Z M740 380 L758 380 M752 300 V460 M560 355 Q540 178.4 505 10.4 Q478 -23.2 452 21.6 Q340 167.2 330 355 M560 405 Q540 581.6 505 749.6 Q478 783.2 452 738.4 Q340 592.8 330 405 M490 66.4 Q395 178.4 370 290.4 M490 693.6 Q395 581.6 370 469.6 M225 372 Q210 320 180 298 Q160 292 152 304 Q148 340 150 376 M225 388 Q210 440 180 462 Q160 468 152 456 Q148 420 150 384 M600 366 Q560 372 530 380 Q560 388 600 394 Q610 380 600 366 Z M469 220 a22 22 0 1 0 -44 0 a22 22 0 1 0 44 0 M458 220 a11 11 0 1 0 -22 0 a11 11 0 1 0 22 0 M469 540 a22 22 0 1 0 -44 0 a22 22 0 1 0 44 0 M458 540 a11 11 0 1 0 -22 0 a11 11 0 1 0 22 0 M690 354 V406 M400 357 V403'/%3E%3Cpath d='M60 380 H830' stroke-width='1' stroke-dasharray='14 4 2 4'/%3E%3Cpath d='M120 748 H740 M120 740 V756 M740 740 V756 M868 14 V746 M860 14 H876 M860 746 H876' stroke-width='1'/%3E%3C/svg%3E");
-  /* The same plane seen from the side (nose to the right): fin, canopy,
-     wing edge-on, landing gear. It is the 7th mask in body::after. */
-  --pattern-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='210' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M662 112 C648 96 630 86 600 84 L530 80 L505 62 Q480 50 450 56 Q420 62 405 80 C340 84 200 92 60 100 L56 112 L60 116 C200 124 330 132 420 134 L560 134 C610 134 645 126 662 112 Z M150 97 L100 24 Q92 16 82 20 L62 100 M96 30 L112 98 M60 107 H172 M330 123 Q400 117 470 123 Q400 129 330 123 Z M662 112 H678 M672 36 V188 M420 130 L410 166 M424 178 a14 14 0 1 0 -28 0 a14 14 0 1 0 28 0 M80 108 L76 121 M80 126 a5 5 0 1 0 -10 0 a5 5 0 1 0 10 0 M312 112 a12 12 0 1 0 -24 0 a12 12 0 1 0 24 0 M306 112 a6 6 0 1 0 -12 0 a6 6 0 1 0 12 0'/%3E%3Cpath d='M20 112 H700' stroke-width='1' stroke-dasharray='14 4 2 4'/%3E%3Cpath d='M20 192 H700' stroke-width='1' stroke-dasharray='6 4'/%3E%3C/svg%3E");
+  /* Fonts */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
 
-  --content-width: 68.75rem;      /* wide blocks: grids, the home card */
-  --prose-width: 75ch;          /* comfortable line length for paragraphs */
-}
+  /* Spacing: rem, so it grows with the text (see the fluid size in Base) */
+  --space-s: .5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+  --gutter: 1.5rem;    /* side padding of the page */
 
-/* Silver (light): the default */
-:root, [data-theme="silver"] {
-  color-scheme: light;
-  --bg: #e6e6e2; --panel: #f5f5f2; --field: #fbfbf9;
-  --ink: #161616; --muted: #5c5c57; --disabled: #9c9c95;
-  --line: #c4c4bd; --row-alt: #f0f0ec; --hover: #e3e3dd;
-  --orange: #ff5f1f; --on-orange: #161616; --cyan: #0096b8; --amber: #c97f00;
-  --select: #161616; --select-text: #ffffff;
-  --link: #00708a;
-}
+  /* Layout */
+  --col: 40rem;        /* one narrow column, like a printed page */
 
-/* Night (dark): chosen by data-theme="night" on <html>... */
-[data-theme="night"] {
-  color-scheme: dark;
-  --bg: #111214; --panel: #1a1b1e; --field: #141517;
-  --ink: #e4e4de; --muted: #9a9b96; --disabled: #5c5e62;
-  --line: #2c2e32; --row-alt: #18191c; --hover: #24262a;
-  --orange: #ff7a2e; --on-orange: #111214; --cyan: #3cc4e0; --amber: #f0b040;
-  --select: #3cc4e0; --select-text: #0c1416;
-  --link: #6fd4ea;
-}
-/* ...or automatically when the visitor's OS is in dark mode (unless they
-   picked Silver). These are the same Night values, repeated on purpose:
-   CSS can't share one block between a selector and a media query. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="silver"]) {
-    color-scheme: dark;
-    --bg: #111214; --panel: #1a1b1e; --field: #141517;
-    --ink: #e4e4de; --muted: #9a9b96; --disabled: #5c5e62;
-    --line: #2c2e32; --row-alt: #18191c; --hover: #24262a;
-    --orange: #ff7a2e; --on-orange: #111214; --cyan: #3cc4e0; --amber: #f0b040;
-    --select: #3cc4e0; --select-text: #0c1416;
-    --link: #6fd4ea;
-  }
+  /* Motion: slow and soft. The only easing curve on the site. */
+  --ease: cubic-bezier(.2, .6, .2, 1);
+  --slow: .9s;
+  --quick: .3s;
 }
 
 
-/* ---------- 1b. Fluid scale ----------
-   Everything is sized in rem, so changing this one number scales the whole
-   site. clamp(min, preferred, max): never smaller than 16px (phones),
-   never larger than 20px (huge monitors), and in between it grows with the
-   window width (vw = 1% of the width): about 17px at 1280, 18.6px at 1440,
-   20px by 1800. Content widths are in rem too, so wide screens get a wider
-   card rather than a tiny one floating in space. */
-html {
-  font-size: clamp(100%, .8rem + .4vw, 1.25rem);
-}
-
-
-/* ---------- 2. Reset ----------
-   Small, modern reset. Every corner on the site is square, so
-   border-radius is forced to 0 on everything. */
-*,
-*::before,
-*::after {
-  /* width includes padding + border, which makes sizing predictable */
-  box-sizing: border-box;
-  border-radius: 0;
-}
-
-body,
-h1, h2, h3,
-p,
-ol, ul {
-  margin: 0;
-}
-
-img {
-  display: block;   /* removes the small gap under inline images */
-  max-width: 100%;  /* images never overflow their container */
-  height: auto;     /* keeps the aspect ratio when width shrinks */
-}
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
 
 
 /* ---------- 3. Base ---------- */
+/* Fluid root size: 16px on a phone, growing to 21px on a big monitor.
+   Everything else is in rem, so the whole site scales with this one line. */
+html { font-size: clamp(16px, .9vw + 11px, 21px); }
+
 body {
   background: var(--bg);
   color: var(--ink);
-  font: var(--fs)/1.5 var(--font);
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--sans);
+  line-height: 1.65;
 }
 
-/* Headings: plain, large, left-aligned, no ornament. Weights are 400 and 600 only. */
-h1 { font-size: 2rem;    font-weight: 600; line-height: 1.2; }
-h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-bottom: var(--pad); }
-h3 { font-size: 1rem;    font-weight: 600; line-height: 1.4; }
-
-/* Vertical rhythm: space between consecutive siblings only,
-   so the first and last items don't get stray margins. */
-p + p,
-p + ul,
-ul + p {
-  margin-top: var(--pad);
-}
+h1, h2, h3 { font-weight: 400; line-height: 1.1; }
 
 a {
-  color: var(--link);
-  text-underline-offset: 0.18em;
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: .25em;
+  transition: color var(--quick), text-decoration-color var(--quick);
 }
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-/* Links inside paragraphs invert on hover (the signature detail) */
-p a:hover {
-  background: var(--ink);
-  color: var(--bg);
-  text-decoration: none;
-}
+/* A visible focus ring for keyboard users: never remove it, only restyle it */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Selected text turns orange */
-::selection {
-  background: var(--orange);
-  color: var(--on-orange);
-}
-
-/* Cyan focus ring on everything interactive. The negative offset keeps
-   it inside the element so a neighbor can't clip it. */
-:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: -2px;
-}
-
-code, kbd {
-  font: .75rem var(--mono);
-}
+::selection { background: var(--accent); color: var(--bg); }
 
 
 /* ---------- 4. Layout ---------- */
-/* Width is "full width minus 12px each side, but never wider than
-   --content-width". No side padding, so borders line up with the text. */
+/* One centered column; the gutter keeps text off the screen edge on phones */
 .container {
-  width: min(100% - 2 * var(--pad), var(--content-width));
-  margin-inline: auto;          /* centers the block horizontally */
+  /* "full width minus a gutter each side, but never wider than --col".
+     Using width (not padding) keeps the header and footer rules exactly as
+     wide as the text, so every line on the page lines up. */
+  width: min(100% - 2 * var(--gutter), var(--col));
+  margin-inline: auto;
 }
 
-/* Keep paragraphs readable on wide screens */
-.container p,
-.container li {
-  max-width: var(--prose-width);
-}
-
-/* Sections: a 2px ink rule on top, then the content */
-main > section {
-  margin-top: var(--space-xl);
-  padding-top: var(--pad);
-  border-top: 2px solid var(--ink);
-}
-
-/* --- Home page: a big "hey there" screen first, then scroll down to the card --- */
-/* Every page gets a faint plane sketch (see --pattern in the variables).
-   It lives on a pseudo-element: a box that exists only in CSS, so the HTML
-   stays untouched. The box is filled with a flat color, and mask-image cuts
-   the pattern out of it: the color shows only where the SVG is drawn. That
-   lets the pattern use the theme's --disabled color. "fixed" pins it to the
-   window so it stays still while the content scrolls, and z-index: -1 puts
-   it behind everything. pointer-events: none lets clicks pass through. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--disabled);
-  -webkit-mask-image: var(--pattern);
-  mask-image: var(--pattern);
-  /* One drawing, not a tile: big, sitting a little left of center
-     (the side view takes the lower right). Slightly taller windows than
-     125vh would crop it, hence the min(). The page's panels are solid, so it shows around and between
-     them. */
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 3vw center;
-  mask-position: 3vw center;
-  -webkit-mask-size: min(80vw, 125vh) auto;   /* wide as the window allows, but never taller than it */
-  mask-size: min(80vw, 125vh) auto;
-  opacity: .8;
-}
-/* Part 2 of the spec frame: tick-mark rulers down both edges and an L-shaped
-   crop mark in each corner, plus the plane's side view in the lower right, like the margin of a printed data sheet. Same
-   trick as above, but seven masks stacked in one layer (mask-image takes a
-   comma-separated list; mask-position and mask-repeat match it item by item).
-   Rulers are 14px wide and repeat down the window; crop marks sit once in
-   each corner. They're hidden on narrow screens, where they'd crowd the text. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--disabled);
-  -webkit-mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='80' shape-rendering='crispEdges'%3E%3Cpath d='M0 0.5H14M0 16.5H6M0 32.5H6M0 48.5H6M0 64.5H6' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='80' shape-rendering='crispEdges'%3E%3Cpath d='M0 0.5H14M8 16.5H14M8 32.5H14M8 48.5H14M8 64.5H14' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5H20M.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5H20M19.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 19.5H20M.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 19.5H20M19.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    var(--pattern-side);
-  mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='80' shape-rendering='crispEdges'%3E%3Cpath d='M0 0.5H14M0 16.5H6M0 32.5H6M0 48.5H6M0 64.5H6' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='80' shape-rendering='crispEdges'%3E%3Cpath d='M0 0.5H14M8 16.5H14M8 32.5H14M8 48.5H14M8 64.5H14' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5H20M.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5H20M19.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 19.5H20M.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 19.5H20M19.5 0V20' stroke='%23000'/%3E%3C/svg%3E"),
-    var(--pattern-side);
-  -webkit-mask-position:
-    left top,
-    right top,
-    left 24px top 16px,
-    right 24px top 16px,
-    left 24px bottom 16px,
-    right 24px bottom 16px,
-    right 5vw bottom 6vh;
-  mask-position:
-    left top,
-    right top,
-    left 24px top 16px,
-    right 24px top 16px,
-    left 24px bottom 16px,
-    right 24px bottom 16px,
-    right 5vw bottom 6vh;
-  -webkit-mask-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  mask-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  -webkit-mask-size: auto, auto, auto, auto, auto, auto, min(50vw, 60rem) auto;
-  mask-size: auto, auto, auto, auto, auto, auto, min(50vw, 60rem) auto;
-}
-@media (max-width: 40em) {
-  body::after {
-    display: none;
-  }
-}
-
-/* Snap scrolling: after a scroll, the page settles on the nearest section,
-   so you never rest on empty space between two sections. "mandatory"
-   means it always snaps; each section marks its top as a snap point. */
-html:has(body.home) {
-  scroll-snap-type: y mandatory;
-}
-.hero,
-.intro,
-.stage {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;     /* a fast flick can't fly past a section: it must stop at each one */
-}
-/* Smooth jumps for the "Scroll down" link, unless motion is reduced */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-/* On the home page, the About box and the menu card slide in from the left as
-   they scroll into view, in step with the scroll itself (scroll up and they
-   slide back out). The other pages scroll normally. This uses CSS
-   scroll-driven animations, which not every browser has yet, so it's wrapped
-   in @supports: browsers without it just show the boxes normally. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .intro__box,
-    .home__panel {
-      animation: rise linear both;
-      animation-timeline: view();              /* progress follows the element's position in the window */
-      animation-range: entry 0% entry 100%;    /* finishes exactly when it's fully on screen */
-    }
-  }
-}
-/* Moving between pages: the browser cross-fades the old page into the new one
-   (cross-document view transitions). Unsupported browsers just load the page
-   normally. The fade is short on purpose: quick enough to feel instant. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root) {
-    animation: .2s ease-in both fade-out;
-  }
-  ::view-transition-new(root) {
-    animation: .3s ease-out both slide-in-left;
-  }
-}
-@keyframes fade-out {
-  to { opacity: 0; }
-}
-@keyframes slide-in-left {
-  from { opacity: 0; transform: translateX(-2rem); }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateX(-60vw); }   /* starts well off the left edge */
-  to   { opacity: 1; transform: none; }
-}
-
-/* The first screen: exactly one screen tall, greeting in the middle */
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;   /* "small viewport" height: accurate on phones with moving address bars */
+/* Header on every page: the name as a logo on the left, the menu on the right */
+.site-header {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-l);
-  padding: var(--space-xl) var(--pad);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-m);
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
-/* The second screen: the About intro, one screen tall, box centered */
-.intro {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: var(--space-xl) var(--pad);
+/* Each content block is separated by a hairline and a small label */
+.block {
+  padding-block: var(--space-l) 2.5rem;
+  border-top: 1px solid var(--line);
 }
-.intro__box {
-  width: min(100%, 60rem);
-  padding: var(--space-xl);
-  border: 1px solid var(--ink);
-  background: var(--panel);
-}
-.intro__box h2 {
-  margin-bottom: var(--space-l);
-  font-size: clamp(2.5rem, 8vw, 4.5rem);   /* big, but shrinks on phones */
-  line-height: 1.1;
-}
-.intro__text {
-  max-width: none;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  line-height: 1.5;
+
+.site-footer {
+  margin-top: var(--space-xl);
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
   color: var(--muted);
-}
-.intro__box p + p {
-  margin-top: var(--space-xl);
-}
-
-/* The third screen: exactly one screen tall, with the card centered in it.
-   Scrolling to the bottom lands the card in the middle of the window. */
-.stage {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;          /* centers the card both across and down */
-  padding: var(--space-xl) 0;
-}
-
-/* The card: the main part of the site, so it's bigger than normal text.
-   Its inner sizes are in em, so they all scale with this one number. */
-.home__panel {
-  font-size: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-l);
-  width: min(100% - 2 * var(--pad), 75rem);
-  padding: var(--space-xl);
-  border: 1px solid var(--ink);
-  background: var(--panel);
-}
-.home__panel h1 {
-  font-size: 2.5rem;            /* rem ignores the card's font-size, so set it directly */
-}
-
-/* Menu and Elsewhere side by side on wide screens; stacked on phones,
-   where two columns would be too cramped. */
-@media (min-width: 48em) {
-  .home main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-xl);
-    align-items: start;
-  }
-  .home .now {
-    grid-column: 1 / -1;        /* the Now line spans both columns */
-  }
-  .home nav + nav {
-    margin-top: 0;              /* no stacking gap: it's a column now */
-  }
-}
-
-/* --- Card grid (builds page) ---
-   Mobile first: one column by default... */
-.card-grid {
-  display: grid;
-  gap: var(--space-l);
-}
-
-/* ...two columns once there's room (40em ≈ 640px) */
-@media (min-width: 40em) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* ...three columns on wide screens */
-@media (min-width: 64em) {
-  .card-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 
 /* ---------- 5. Components ---------- */
 
-/* Skip link: hidden off-screen until it receives keyboard focus */
-.skip-link {
-  position: absolute;
-  left: var(--pad);
-  top: -3rem;
-  padding: var(--space-s) var(--space-m);
-  background: var(--ink);
-  color: var(--bg);
-}
-.skip-link:focus {
-  top: var(--pad);
-}
-
-/* The big greeting, in a panel so it stays readable over the background pattern */
-.hero__greeting {
-  padding: var(--pad) var(--space-l);
-  border: 1px solid var(--ink);
-  background: var(--panel);
-  font: 600 clamp(2.5rem, 12vw, 7rem)/1.1 var(--mono);
-}
-
-/* Typewriter effect: this inner box starts 0 wide and grows one character
-   at a time (steps(9) = 9 letters in "hey there"), while its right border
-   blinks like a cursor. Runs once on load, and only if the visitor hasn't
-   asked for less motion. */
-.hero__typed {
-  display: inline-block;
-  box-sizing: content-box;      /* so the cursor border doesn't eat into the 9ch of text */
-  white-space: nowrap;          /* keep it on one line while it's being revealed */
-  overflow: hidden;             /* hides the letters that haven't "typed" yet */
-  vertical-align: bottom;
-  border-right: 0.08em solid var(--orange);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero__typed {
-    width: 0;
-    animation:
-      type 1s steps(9) 0.3s forwards,        /* forwards = stay at the end */
-      blink 0.8s step-end infinite;
-  }
-}
-@keyframes type {
-  to { width: 9ch; }            /* ch = width of one monospace character */
-}
-@keyframes blink {
-  50% { border-color: transparent; }
-}
-
-/* Buttons: square, 1px ink border; hover inverts */
-.hero__scroll,
-.button {
-  display: inline-block;
-  min-height: 2.125rem;
-  padding: .3125rem .875rem;
-  border: 1px solid var(--ink);
-  background: var(--panel);
-  color: var(--ink);
-  font: .8125rem/1.375rem var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+/* The logo: just the name, set in the serif */
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1;
   text-decoration: none;
-  transition: background var(--fast), color var(--fast);
-}
-.hero__scroll:hover,
-.button:hover {
-  background: var(--ink);
-  color: var(--bg);
 }
 
-/* The card's header: name + one line */
-.home__header {
-  padding-bottom: var(--pad);
-  border-bottom: 2px solid var(--ink);
-}
-.home__tagline {
-  margin-top: var(--space-m);
-  color: var(--muted);
+.site-nav { display: flex; gap: 1.5rem; font-size: .9rem; }
+.site-nav a { text-decoration: none; }
+/* The page you are on: accent color and an underline */
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
-/* Small uppercase mono labels ("MENU", "ELSEWHERE"): the signature detail */
+/* Small uppercase label above a block ("About", "Contents"...).
+   all-small-caps + letter-spacing is the magazine look. */
 .label {
-  margin-bottom: var(--space-m);
-  font: 400 .6875em/1.5 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  font-family: var(--sans);
+  font-size: .85rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .14em;
   color: var(--muted);
 }
 
-/* The menu: each link is a full-width row that inverts on hover/focus */
-.menu {
-  padding: 0;
-  list-style: none;             /* numbers are written in the HTML instead */
-  border-top: 1px solid var(--ink);
+/* --- Home hero --- */
+.hero { padding-block: clamp(3.5rem, 12vh, 8rem) 3rem; }
+
+/* The big greeting. clamp(min, preferred, max) keeps it huge on desktop
+   but lets it fit on a 375px phone. */
+.hero__greeting {
+  margin-bottom: 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(3.75rem, 15vw, 7rem);
+  line-height: .95;
+  letter-spacing: -.02em;
 }
-.menu li {
-  max-width: none;              /* rows fill the column (undoes the prose limit) */
-  border-bottom: 1px solid var(--line);
+
+.lead {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1.4;
 }
-.menu a {
-  display: flex;                /* whole row is clickable, not just the word */
-  gap: var(--pad);
-  padding: var(--pad) var(--space-m);
-  color: var(--ink);
+.hero .lead { margin-bottom: 1.5rem; }
+
+.now { font-size: .9rem; color: var(--muted); }
+.now .label { display: inline; margin: 0 .75rem 0 0; color: var(--accent); }
+
+/* --- Inner pages: title + one-line intro --- */
+.page-header { padding-block: clamp(2.5rem, 8vh, 5rem) 2.5rem; }
+.page-header h1 {
+  margin-bottom: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 11vw, 4.75rem);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+
+/* Paragraphs set in the serif, for the "story" parts */
+.prose p, .prose li { font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; }
+.prose p + p, .prose p + ul, .prose ul + p { margin-top: 1rem; }
+.prose ul { list-style: disc; padding-left: 1.25rem; }
+.prose li::marker { color: var(--accent); }
+.prose li + li { margin-top: .5rem; }
+
+.more { margin-top: 1rem; }
+
+/* Small sans lines (links, dates) stay small even inside serif prose.
+   The extra .prose is needed to win over ".prose p" above. */
+.prose .more, .prose .meta { font-family: var(--sans); font-size: .9rem; line-height: 1.65; }
+
+/* --- Table of contents (the home menu) ---
+   Each row is one big link: number, serif title, small description. */
+.contents li { border-bottom: 1px solid var(--line); }
+.contents li:first-child { border-top: 1px solid var(--line); }
+.contents a {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  padding-block: var(--space-m);
   text-decoration: none;
 }
-/* A ▸ pointer appears on the active row, like a cursor in a text menu */
-.menu a::after {
-  content: "▸";
-  margin-left: auto;            /* pushes the pointer to the far right */
-  visibility: hidden;
+.contents__num { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contents__title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  transition: padding-left .4s var(--ease), color var(--quick);
 }
-.menu a:hover,
-.menu a:focus-visible {
-  background: var(--ink);
-  color: var(--bg);
-}
-.menu a:hover::after,
-.menu a:focus-visible::after {
-  visibility: visible;
-}
-.menu__num {
-  font: 400 .75em/2 var(--mono);
-  font-variant-numeric: tabular-nums;   /* numbers are mono and tabular */
-  color: var(--muted);
-}
-/* Title on the first line, small description underneath */
-.menu__text {
-  display: flex;
-  flex-direction: column;
-}
-.menu__desc {
-  font-size: .8125em;
-  color: var(--muted);
-}
-/* On the inverted row, muted grey would be hard to read: inherit instead */
-.menu a:hover .menu__num,
-.menu a:focus-visible .menu__num,
-.menu a:hover .menu__desc,
-.menu a:focus-visible .menu__desc {
-  color: inherit;
-}
+.contents__desc { grid-column: 2; font-size: .9rem; color: var(--muted); }
+/* On hover the title slips right and turns green: a quiet "this is a link" */
+.contents a:hover .contents__title { padding-left: .5rem; font-style: italic; color: var(--accent); }
 
-/* "Now" line: a mono label with a small orange marker square */
-.now {
-  display: flex;
-  align-items: center;
-  gap: var(--pad);
-  max-width: none;
-  margin-bottom: var(--space-l);
-  padding: var(--pad);
-  border: 1px solid var(--line);
-  background: var(--field);
-}
-.now .label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  margin: 0;
-}
-.now .label::before {           /* the marker square */
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  background: var(--orange);
-}
-nav + nav {
-  margin-top: var(--space-l);
-}
+/* Inline row of links (Elsewhere) */
+.link-row { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 
-/* Inner pages: title and intro line */
-.page-header {
-  padding-top: var(--space-xl);
-}
-.page-header h1 {
-  margin-top: var(--pad);
-}
-.lead {
-  margin-top: var(--space-m);
-  font-size: 1.125rem;
-  color: var(--muted);
-}
+/* --- Builds: one card per project, picture first --- */
+.card { padding-block: var(--space-l); border-top: 1px solid var(--line); }
+.card img { width: 100%; margin-bottom: 1.25rem; border: 1px solid var(--line); }
+.card h2 { margin-bottom: .5rem; font-family: var(--serif); font-size: 2rem; }
+.card h2 a { text-decoration: none; }
+.card p { color: var(--muted); }
 
-/* Inner pages: title block + content form one panel (like the home card),
-   so text stays readable over the background pattern. The header has the top/side
-   borders and the main area continues them down. */
-.page-header,
-main.container {
-  padding-inline: var(--space-l);
-  background: var(--panel);
-  border: 1px solid var(--ink);
-}
-.page-header {
-  margin-top: var(--space-xl);
-  padding-bottom: var(--space-l);
-  border-bottom: 0;
-}
-.page-header + main {
-  display: flow-root;           /* stops the first section's top margin from escaping the panel */
-  padding-bottom: var(--space-l);
-  border-top: 0;
-}
-.site-footer .container {
-  padding: var(--pad) var(--space-l);
-  background: var(--panel);
-  border: 1px solid var(--ink);
-}
+/* --- Writing: a list of posts, newest first --- */
+.post-list li { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.post-list li:first-child { border-top: 1px solid var(--line); }
+.post-list a { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
 
-/* Cards (builds): lighter field inside the panel, 1px ink border, no shadow */
-.card {
-  border: 1px solid var(--ink);
-  padding: var(--pad);
-  background: var(--field);
-}
-.card img {
-  margin-bottom: var(--pad);
-  border: 1px solid var(--line);   /* square image with a thin border */
-}
-.card h2 {
-  margin-bottom: var(--space-m);
-  font-size: 1.125rem;
-}
+/* --- About: one entry per job --- */
+.entry { padding-block: var(--space-m); }
+.entry + .entry { border-top: 1px solid var(--line); }
+.entry h3 { font-family: var(--serif); font-size: 1.6rem; }
+.entry .meta { margin-bottom: .5rem; }
 
-/* Post list (writing): rows split by thin rules, like an index */
-.post-list {
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ink);
-}
-.post-list li {
-  max-width: none;              /* rules run the full width of the panel */
-  padding-block: var(--pad);
-  border-bottom: 1px solid var(--line);
-}
-
-/* About page entries */
-.entry + .entry {
-  margin-top: var(--space-l);
-}
-.entry h3 + .meta {
-  margin-bottom: var(--space-m);
-}
-section ul {
-  margin-top: var(--space-m);
-  padding-left: var(--space-l);
-}
-
-/* On the home page the footer lives inside the card: give it air and a rule */
-.home__footer {
-  padding-top: var(--pad);
-  border-top: 1px solid var(--line);
-}
-
-/* Footer: one status line in mono caps */
-.site-footer {
-  margin-top: var(--space-xl);
-  padding-bottom: var(--space-l);
-}
-.status {
-  font: 400 .6875em/1.5 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.status::before {               /* the ■ marker, in orange */
-  content: "■ ";
-  color: var(--orange);
-}
+/* Small grey line: dates, sources, the PDF link */
+.meta { font-size: .85rem; color: var(--muted); }
 
 
 /* ---------- 6. Utilities ---------- */
-/* Dates and metadata: mono, tabular numbers */
-.meta {
-  font: .75rem var(--mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .06em;
-  color: var(--muted);
+
+/* Hidden until a keyboard user tabs to it, then jumps in at the top */
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus {
+  left: var(--space-m); top: var(--space-m); z-index: 10;
+  padding: var(--space-s) var(--space-m);
+  background: var(--ink); color: var(--bg);
+}
+
+/* Calm motion: a slow fade-and-rise when the page loads.
+   --i staggers elements, so they arrive one after another. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise var(--slow) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Respect "reduce motion": no animation, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  * { transition: none !important; }
 }
