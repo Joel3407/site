@@ -82,3 +82,18 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 5. **A staggered fade-in with one custom property.** `@keyframes rise` (css/style.css:258) and `.rise` (css/style.css:262) animate opacity and a small slide. Each element sets its own `--i` in the HTML (`style="--i:2"`), and `animation-delay: calc(var(--i) * 110ms)` makes them arrive one after another. The `prefers-reduced-motion` block (css/style.css:268) turns it all off for people who ask their system for less motion.
 
 **Exercise:** In Neovim, open css/style.css and go to line 262 (`:262`). Change `110ms` in the `animation-delay` to `400ms` and reload the home page to see the slow, staggered arrival. Then go to `:46` and change the `--ease` curve to `linear` and compare how it feels. Finally, at `:219`, delete `font-style: italic;` to see the menu hover without the italic. Undo all three with `u`.
+
+
+## M2d tweak: typed-out "hey there" and a bigger "Now"
+
+**Files changed:** css/style.css, index.html (the `<h1>` and the `--i` numbers), the `?v=` number on all four pages
+
+**Concepts**
+1. **Typing with `clip-path` and `steps()`.** `@keyframes type` (css/style.css:191) grows a clip window from the left, and `animation: type 1.2s steps(9)` (css/style.css:177
+302) makes it jump one chunk per character instead of sliding smoothly. No JavaScript, and the words stay in the HTML so screen readers read them normally.
+2. **A cursor made from a pseudo-element.** `.typed::after` is an empty box with a background color. Its `left` moves from 0 to 100% in the same steps, so it stays at the end of the typed text, and a second animation (`cursor-blink`) makes it blink 6 times and then disappear. One element can run several animations at once, separated by commas.
+3. **Waiting your turn with `--i`.** The lead, "Now" line and sections use big `--i` numbers on the home page (index.html), so `calc(var(--i) * 110ms)` delays them until the typing is finished.
+4. **Reduced motion.** The block at css/style.css:303 switches the typing and cursor off, so people who ask for less motion simply see "hey there".
+
+**Exercise:** In Neovim, open css/style.css, go to line 177
+302 and change `1.2s` to `4s` to see the typing in slow motion. Then change `steps(9)` to `steps(3)` and reload: it types in three big chunks. Finally, at line 206, change `1.2rem` to `2rem` to see the "Now" line grow. Undo with `u`.

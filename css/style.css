@@ -163,6 +163,38 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   letter-spacing: -.02em;
 }
 
+/* The typed-out greeting, in pure CSS (no JavaScript).
+   The words are really in the page, so screen readers and search engines
+   read "hey there" normally; we only hide them and reveal them left to right.
+     .typed__text  is revealed by an ever-wider clip-path window.
+     .typed::after is the blinking cursor, sliding right in step with it.
+   steps(9) = one jump per character of "hey there" (9 incl. the space), so
+   it types in letter-sized chunks instead of sliding smoothly.
+   Timing: starts after .3s, types for 1.2s, then the cursor blinks 6 times
+   and disappears. The other hero text is delayed (--i on the HTML) to arrive
+   once the typing is done (about 1.5s). */
+.typed { position: relative; display: inline-block; }
+.typed__text { animation: type 1.2s steps(9) .3s both; }
+.typed::after {
+  content: "";
+  position: absolute;
+  top: .1em;
+  left: 0;
+  width: .045em;
+  height: .68em;       /* ends on the baseline, not below it */
+  background: var(--accent);
+  animation: cursor-move 1.2s steps(9) .3s both,
+             cursor-blink 1s steps(1) 1.5s 6 both;
+}
+/* The negative insets leave room for the tail of the "y" and the cursor,
+   which a plain inset(0) would slice off. */
+@keyframes type {
+  from { clip-path: inset(-.3em 100% -.3em -.1em); }
+  to   { clip-path: inset(-.3em -.1em -.3em -.1em); }
+}
+@keyframes cursor-move  { from { left: 0; } to { left: 100%; } }
+@keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
 .lead {
   font-family: var(--serif);
   font-size: 1.5rem;
@@ -170,8 +202,9 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 }
 .hero .lead { margin-bottom: 1.5rem; }
 
-.now { font-size: .9rem; color: var(--muted); }
-.now .label { display: inline; margin: 0 .75rem 0 0; color: var(--accent); }
+/* "Now" line: a size up from small print, so it reads as part of the intro */
+.now { font-size: 1.2rem; color: var(--muted); }
+.now .label { display: inline; margin: 0 .85rem 0 0; font-size: 1rem; color: var(--accent); }
 
 /* --- Inner pages: title + one-line intro --- */
 .page-header { padding-block: clamp(2.5rem, 8vh, 5rem) 2.5rem; }
@@ -266,6 +299,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* Respect "reduce motion": no animation, no transitions */
 @media (prefers-reduced-motion: reduce) {
-  .rise { animation: none; }
+  .rise, .typed__text { animation: none; }
+  .typed::after { display: none; }   /* no cursor: the words are simply there */
   * { transition: none !important; }
 }

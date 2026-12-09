@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=32">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,21 +25,24 @@
   <main id="main" class="container">
     <!-- The greeting is the page's one h1 -->
     <section class="hero" aria-labelledby="greeting">
-      <h1 class="hero__greeting rise" id="greeting" style="--i:1">hey there</h1>
-      <p class="lead rise" style="--i:2">I build cool software and hardware projects.</p>
+      <!-- Typed out by CSS (see .typed in style.css). The text is real, so it is
+           still read as "hey there". The --i numbers below are high on purpose:
+           everything else waits until the typing has finished (about 1.5s). -->
+      <h1 class="hero__greeting" id="greeting"><span class="typed"><span class="typed__text">hey there</span></span></h1>
+      <p class="lead rise" style="--i:14">I build cool software and hardware projects.</p>
       <!-- A quick "what's happening now" line. Update it by hand whenever the focus changes. -->
-      <p class="now rise" style="--i:3"><span class="label">Now</span>Setting up locally hosted AI.</p>
+      <p class="now rise" style="--i:15"><span class="label">Now</span>Setting up locally hosted AI.</p>
     </section>
 
     <!-- A short intro (same words as the top of the About page) -->
-    <section class="block prose rise" style="--i:4" aria-labelledby="intro-title">
+    <section class="block prose rise" style="--i:16" aria-labelledby="intro-title">
       <h2 class="label" id="intro-title">About</h2>
       <p>Hi, I'm Joel. I build software and hardware projects I actually care about, and I'm turning that work into a personal brand: building in the open, writing about it, and filming the process.</p>
       <p class="more"><a href="about.html">More about me <span aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- Pages on this site, laid out like a table of contents -->
-    <nav class="block rise" style="--i:5" aria-labelledby="contents-title">
+    <nav class="block rise" style="--i:17" aria-labelledby="contents-title">
       <h2 class="label" id="contents-title">Contents</h2>
       <ol class="contents">
         <li><a href="builds.html"><span class="contents__num">01</span>
@@ -55,7 +58,7 @@
     </nav>
 
     <!-- Places elsewhere -->
-    <nav class="block rise" style="--i:6" aria-labelledby="elsewhere-title">
+    <nav class="block rise" style="--i:18" aria-labelledby="elsewhere-title">
       <h2 class="label" id="elsewhere-title">Elsewhere</h2>
       <ul class="link-row">
         <li><a href="#">X</a></li>
