@@ -5,20 +5,20 @@
   <!-- Makes the page scale properly on phones instead of showing a zoomed-out desktop view -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
-  <meta name="description" content="Joel Boese: what I build, what I write, and where I've worked.">
-  <link rel="stylesheet" href="css/style.css?v=34">
+  <meta name="description" content="Joel Boese: I build software and hardware projects. Right now: Ledger.">
+  <link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- The name lives here, as the logo. The same header sits on every page.
+  <!-- The name is the logo. The site is one page, so the only links
+       are the two places to find me elsewhere: X and GitHub.
        "rise" + --i is the slow fade-in; a higher --i arrives later. -->
   <header class="site-header container rise">
     <a class="wordmark" href="index.html">Joel Boese</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="builds.html">Builds</a>
-      <a href="about.html">About</a>
+    <nav class="site-nav" aria-label="Elsewhere">
       <a href="#">X <span aria-hidden="true">↗</span></a>  <!-- TODO JOEL: put your X profile URL here -->
+      <a href="https://github.com/Joel3407">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -31,39 +31,25 @@
       <h1 class="hero__greeting" id="greeting"><span class="typed"><span class="typed__text">hey there</span></span></h1>
       <p class="lead rise" style="--i:14">I build cool software and hardware projects.</p>
       <!-- A quick "what's happening now" line. Update it by hand whenever the focus changes. -->
-      <p class="now rise" style="--i:15"><span class="label">Now</span>Building my Ledger app.</p>
+      <p class="now rise" style="--i:15"><span class="label">Now</span>Building Ledger.</p>
     </section>
 
-    <!-- A short intro (same words as the top of the About page) -->
-    <section class="block prose rise" style="--i:16" aria-labelledby="intro-title">
-      <h2 class="label" id="intro-title">About</h2>
-      <p>Hi, I'm Joel. I build software and hardware projects I actually care about, and I'm turning that work into a personal brand: building in the open, writing about it, and filming the process.</p>
-      <p class="more"><a href="about.html">More about me <span aria-hidden="true">→</span></a></p>
+    <!-- The whole About lives here now: there is no separate About page -->
+    <section class="block prose rise" style="--i:16" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">About</h2>
+      <p>Hi, I'm Joel. I build software and hardware projects I actually care about, and I like simple things that work, so I keep every project as small as it can be.</p>
+      <p>I'm building in the open: the progress goes on X and the code goes on GitHub.</p>
     </section>
 
-    <!-- Pages on this site, laid out like a table of contents -->
-    <nav class="block rise" style="--i:17" aria-labelledby="contents-title">
-      <h2 class="label" id="contents-title">Contents</h2>
-      <ol class="contents">
-        <li><a href="builds.html"><span class="contents__num">01</span>
-          <span class="contents__title">Builds</span>
-          <span class="contents__desc">Software and hardware projects</span></a></li>
-        <li><a href="about.html"><span class="contents__num">02</span>
-          <span class="contents__title">About</span>
-          <span class="contents__desc">Who I am and what I'm up to</span></a></li>
-      </ol>
-    </nav>
-
-    <!-- Places elsewhere -->
-    <nav class="block rise" style="--i:18" aria-labelledby="elsewhere-title">
-      <h2 class="label" id="elsewhere-title">Elsewhere</h2>
-      <ul class="link-row">
-        <!-- TODO JOEL: same X URL as the header -->
-        <li><a href="#">X <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/Joel3407">GitHub</a></li>
-        <li><a href="mailto:joelboese@outlook.com">Email</a></li>
-      </ul>
-    </nav>
+    <!-- The one project on show. When the focus changes, change this block
+         and the "Now" line above together. -->
+    <section class="block rise" style="--i:17" aria-labelledby="project-title">
+      <h2 class="label" id="project-title">Current project</h2>
+      <article class="project">
+        <h3 class="project__name">Ledger</h3>
+        <p class="project__desc">A bookkeeping app for my own books, run on my own computer. The AI suggests, I confirm: nothing gets posted until I've reviewed it.</p>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer container">

@@ -22,7 +22,7 @@ After each milestone, add a section: files changed, the 3-5 HTML/CSS concepts us
 I work on two Arch-based laptops (Apollo: Omarchy, Neo: Arch + SwayFX), synced through this GitHub repo. Install packages with pacman; if a step needs sudo, give me the command to run instead of running it. Remind me to push at the end of a session.
 
 ## Structure
-index.html (home: one calm column with a typed "hey there"), builds.html, about.html (About page in my voice), css/style.css, js/main.js (only if needed), assets/img/, assets/files/ (joel-boese.pdf, the downloadable version of about.html), work/ (project pages, later), inbox/ (raw files I drop in, gitignored), scripts/, docs/.
+One page only: index.html (one calm column: typed "hey there", Now line, About, current project; links to X and GitHub only). No sub-pages. css/style.css, js/main.js (only if needed), assets/img/, inbox/ (raw files I drop in, gitignored), scripts/, docs/.
 
 ## Syncing between machines (see docs/SYNC.md)
 - A SessionStart hook pulls from GitHub. If it prints a SYNC warning, deal with that before editing anything.

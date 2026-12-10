@@ -1,24 +1,21 @@
 # Site plan
 
 ## Decisions
+- One page (decided 2026-12-10): the whole site is index.html. No sub-pages: builds.html, about.html and writing.html are gone, and so is the PDF. The only outside links are X and GitHub (no Email). The About is a short section on the home page. The one project shown is Ledger, with a short description. The Editorial look stays as it is.
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing: no Writing page for now (decided 2026-12-10). The header has an "X" link and the home Elsewhere row has X, both going to Joel's X profile; the home Contents list is just Builds and About. No X embeds. Substack waits; a Writing page comes back with it (see Later).
-- Projects: Ledger app is the current project (Now line, first card "Current project"); self-hosted AI is next (card "Up next"). Update both when the focus changes.
+- Projects: Ledger is the one project shown (Now line + "Current project" block on the home page). Update both when the focus changes.
 - Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
 - Look (M2d, current): "Editorial", chosen by Joel from three takes (A, B, C) on 2026-12-09. Cream/Scandinavian: warm paper (#F3EEE4), warm near-black ink, one forest-green accent (#46634D), hairline rules, lots of air, one narrow 40rem column. Newsreader (serif) for big words and stories, Hanken Grotesk (sans) for small labels and menus. Self-hosted in assets/fonts/. Light theme only: no dark mode. No background pattern. Replaces the M2b "Japan tech" look, its Plex fonts, the plane-sketch background and the Night theme. Sizes are in rem with a fluid root size (from M2c).
 - Name: "Joel Boese" is the logo (a serif wordmark in the header of every page). The home page's big headline is just "hey there", so the name isn't shouted twice.
 - Motion (M2d): calm. A slow fade-and-rise when a page loads, staggered with a `--i` custom property, plus gentle hover states. No snap scrolling, no slide-ins, no page transitions. All of it is off under "reduce motion". No JavaScript.
 - Taken from Takes B and C, for possible later use: B's photo-led tiles (for builds with real photos), C's hand-drawn line.
-- No "resume"/"CV" anywhere a visitor sees it: the site is the resume. Long-form page is about.html ("About"), written in first person. Its PDF is assets/files/joel-boese.pdf, offered via a small, quiet "Download as PDF" link.
+- No "resume"/"CV" anywhere a visitor sees it: the site is the resume. The About is a short first-person section on the home page.
 
-## Pages
-- index.html: one calm scrolling page in one column. Header with the "Joel Boese" logo and a Builds / About / X nav. Then a big "hey there", the one-line tagline, a "Now" line, an About intro with a "More about me" link, a numbered Contents menu (Builds, Writing, About), and an Elsewhere row (X, Substack, GitHub, Email).
-- All pages: the same header (logo + nav, the current page marked), the title and a one-line intro, and a plain "© 2026 Joel Boese" footer. No "← Home" link (the logo is the way home) and no status line.
-- builds.html: a stack of photo cards (image, title, one line, link): hopper, 3D printers, ledger app, etc.
-- (writing.html was removed 2026-12-10; Writing now links to X.)
-- about.html: who I am, what I've built, where I've worked, skills, contact, quiet "Download as PDF" link.
-(Changed in M2: the original plan had all of this as sections on one long index.html.)
+## Page
+- index.html, the only page: header with the "Joel Boese" logo and X / GitHub links. Then a big typed "hey there", the one-line tagline, a "Now" line, a short About, a "Current project" block (Ledger + one line), and a plain "© 2026 Joel Boese" footer.
+(History: M2 split the site into Builds / Writing / About pages; on 2026-12-10 it went back to one page.)
 
 ## Milestones
 
@@ -48,8 +45,7 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 ### M3 Content
 - Raw material is in inbox/ (photos, CV/work history, notes, links).
 - Write scripts/optimize-images.sh (photos to WebP, max 1600px wide) and run it into assets/img/.
-- Fill index.html, builds.html and about.html with real content, in my voice (story, not CV bullets). Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
-- Generate assets/files/joel-boese.pdf from about.html with headless Chromium.
+- Fill index.html with real content, in my voice (story, not CV bullets). Where text is missing or rough, draft it and mark <!-- TODO JOEL -->.
 - List every remaining TODO JOEL before committing.
 
 ### M4 Deploy
@@ -57,9 +53,8 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - Ask me for my domain and registrar. Add the CNAME file, give me the exact DNS records (apex + www), wait for me to confirm DNS, then turn on HTTPS.
 
 ### M5 Polish
-- <title>, meta description, Open Graph + Twitter card tags, 1200x630 og-image.png for every page.
+- <title>, meta description, Open Graph + Twitter card tags, 1200x630 og-image.png for the page.
 - Favicon (SVG + PNG fallback) matching the design.
-- Print stylesheet: about.html prints cleanly on 1-2 Letter pages (this is also what joel-boese.pdf is made from).
 - Lighthouse (mobile) on the live URL; fix until all four scores are 95+. Report before/after.
 
 ## Later (don't build yet)
@@ -67,7 +62,8 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - Ideas floated in M2c, not used in M2d: a Japanese accent label such as 作品 for Builds, a theme toggle button (only if a dark mode ever comes back), a "latest post" line on the home page.
 - Photo-led build tiles (from take B) once there are real photos.
 - Substack auto-feed: daily GitHub Action reads <name>.substack.com/feed into data/posts.json; Writing section renders the latest few.
-- Project pages in work/ (hopper first).
+- Project pages (hopper first), only if sub-pages come back.
+- Other builds (local AI, hopper, 3D printers) and a longer About, if the single page ever grows.
 - Cookie-free analytics (Cloudflare Web Analytics).
 
 ## Status
@@ -78,3 +74,4 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - M2c Background and scaling: done (2026-12-07). Joel tried three backgrounds and chose C, the "spec frame", then swapped its dot field for an original plane sketch (top view + side view) after the dots felt too busy; edge rulers and corner crop marks stay. Whole site now sizes in rem with a fluid root size, so it scales from phone to big monitor. Joel's own aesthetic tweaks: still to come after he has used the site.
 - M2d Redesign: done (2026-12-09). Cream "Editorial" look (take A) on all four pages; the name is the logo and the home headline is "hey there". Light theme only. Old spec-sheet look, Plex fonts, background and Night theme removed. Next: M3 Content (Joel fills docs/CONTENT-NOTES.md and drops photos in inbox/).
 - Content pass 1 (2026-12-10): deleted writing.html, X link in the header and Writing link on the home page (X URL still a TODO JOEL), Substack removed, Now line and Builds order changed to Ledger (current) then local AI (next).
+- One-page simplification (2026-12-10): builds.html and about.html deleted, About and Ledger now on the home page, links cut to X and GitHub. Look unchanged. X URL is still a TODO JOEL.

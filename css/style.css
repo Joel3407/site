@@ -94,7 +94,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   margin-inline: auto;
 }
 
-/* Header on every page: the name as a logo on the left, the menu on the right */
+/* Header: the name as a logo on the left, the menu on the right */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -131,14 +131,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 .site-nav { display: flex; gap: 1.5rem; font-size: .9rem; }
 .site-nav a { text-decoration: none; }
-/* The page you are on: accent color and an underline */
-.site-nav a[aria-current="page"] {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
 
-/* Small uppercase label above a block ("About", "Contents"...).
+/* Small uppercase label above a block ("About", "Now"...).
    all-small-caps + letter-spacing is the magazine look. */
 .label {
   margin-bottom: 1.25rem;
@@ -206,79 +200,17 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .now { font-size: 1.2rem; color: var(--muted); }
 .now .label { display: inline; margin: 0 .85rem 0 0; font-size: 1rem; color: var(--accent); }
 
-/* --- Inner pages: title + one-line intro --- */
-.page-header { padding-block: clamp(2.5rem, 8vh, 5rem) 2.5rem; }
-.page-header h1 {
-  margin-bottom: 1.25rem;
-  font-family: var(--serif);
-  font-size: clamp(3rem, 11vw, 4.75rem);
-  letter-spacing: -.02em;
-  line-height: 1;
-}
-
 /* Paragraphs set in the serif, for the "story" parts */
-.prose p, .prose li { font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; }
-.prose p + p, .prose p + ul, .prose ul + p { margin-top: 1rem; }
-.prose ul { list-style: disc; padding-left: 1.25rem; }
-.prose li::marker { color: var(--accent); }
-.prose li + li { margin-top: .5rem; }
+.prose p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; }
+.prose p + p { margin-top: 1rem; }
 
-.more { margin-top: 1rem; }
-
-/* Small sans lines (links, dates) stay small even inside serif prose.
-   The extra .prose is needed to win over ".prose p" above. */
-.prose .more, .prose .meta { font-family: var(--sans); font-size: .9rem; line-height: 1.65; }
-
-/* --- Table of contents (the home menu) ---
-   Each row is one big link: number, serif title, small description. */
-.contents li { border-bottom: 1px solid var(--line); }
-.contents li:first-child { border-top: 1px solid var(--line); }
-.contents a {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  align-items: baseline;
-  padding-block: var(--space-m);
-  text-decoration: none;
-}
-.contents__num { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.contents__title {
+/* --- The current project: a serif name and one muted line --- */
+.project__name {
+  margin-bottom: .5rem;
   font-family: var(--serif);
   font-size: 2rem;
-  line-height: 1.1;
-  transition: padding-left .4s var(--ease), color var(--quick);
 }
-.contents__desc { grid-column: 2; font-size: .9rem; color: var(--muted); }
-/* On hover the title slips right and turns green: a quiet "this is a link" */
-.contents a:hover .contents__title { padding-left: .5rem; font-style: italic; color: var(--accent); }
-
-/* Inline row of links (Elsewhere) */
-.link-row { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
-
-/* --- Builds: one card per project, picture first --- */
-.card { padding-block: var(--space-l); border-top: 1px solid var(--line); }
-.card img { width: 100%; margin-bottom: 1.25rem; border: 1px solid var(--line); }
-/* Small green label above a card title ("Current project", "Up next").
-   The extra .card is needed to win over ".card p" below. */
-.card .card__tag {
-  margin-bottom: .35rem;
-  font-size: .85rem;
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: .14em;
-  color: var(--accent);
-}
-.card h2 { margin-bottom: .5rem; font-family: var(--serif); font-size: 2rem; }
-.card h2 a { text-decoration: none; }
-.card p { color: var(--muted); }
-
-/* --- About: one entry per job --- */
-.entry { padding-block: var(--space-m); }
-.entry + .entry { border-top: 1px solid var(--line); }
-.entry h3 { font-family: var(--serif); font-size: 1.6rem; }
-.entry .meta { margin-bottom: .5rem; }
-
-/* Small grey line: dates, sources, the PDF link */
-.meta { font-size: .85rem; color: var(--muted); }
+.project__desc { font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
 
 
 /* ---------- 6. Utilities ---------- */

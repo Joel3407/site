@@ -97,3 +97,17 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 
 **Exercise:** In Neovim, open css/style.css, go to line 177
 302 and change `1.2s` to `4s` to see the typing in slow motion. Then change `steps(9)` to `steps(3)` and reload: it types in three big chunks. Finally, at line 206, change `1.2rem` to `2rem` to see the "Now" line grow. Undo with `u`.
+
+
+## One page: the site becomes just the home page
+
+**Files changed:** index.html (Builds/About/Contents/Elsewhere out, a short About and a "Current project" block in, header links are now X and GitHub), css/style.css (styles for the deleted pages removed, `.project` added), builds.html, about.html, assets/img/placeholder.svg, assets/files/ and work/ deleted, CLAUDE.md, docs/PLAN.md
+
+**Concepts**
+1. **Heading levels follow the page outline.** "hey there" is the one `<h1>`, the section labels are `<h2>`, and "Ledger" is an `<h3>` (index.html:49) because it sits inside the "Current project" section. Screen reader users jump between headings, so the levels should nest like an outline, not be picked for their size (the CSS decides the size).
+2. **`<article>` for something that stands on its own.** The Ledger block is an `<article class="project">` (index.html:48): it would still make sense if you lifted it out of the page. A second project later would just be a second `<article>`.
+3. **`aria-label` on a `<nav>`.** The header links are a `<nav aria-label="Elsewhere">` (index.html:19). A page can have several navs, and the label is how a screen reader tells them apart ("Elsewhere navigation").
+4. **The adjacent-sibling selector `+` for spacing.** `.prose p + p` (css/style.css:205) adds space only between two paragraphs that follow each other, so there is never stray space above the first one or below the last one.
+5. **Deleting CSS is part of the job.** When the pages went, their styles (`.card`, `.entry`, `.contents`, `.page-header`...) went too. Dead CSS still downloads and confuses you later when you can't tell what's in use.
+
+**Exercise:** In Neovim, open index.html and copy the whole `<article class="project">...</article>` block (put the cursor on line 48, type `V`, press `j` until `</article>` is selected, then `y`). Paste it below with `p`, change "Ledger" to "Local AI" and write your own one-line description. Reload and see the second project appear in the same style without touching the CSS. Undo with `u` (or keep it, if you like it).
