@@ -23,4 +23,5 @@ GitHub holds the code. Neo (ThinkPad) holds the only real ledger database.
 - Real books: on Neo run `tailscale serve --bg 8420` once, keep `uv run ledger` running, open the https address it prints from any device on your tailnet.
 - Build on Neo from a phone or browser: in the repo run
   `systemd-inhibit --what=sleep:handle-lid-switch claude remote-control`
+- Preview the site from the other laptop: on Neo run `make serve-tailnet` (in a spare tmux window), then open http://neo:8000 on Apollo. Edit on Neo, refresh on Apollo: no git sync needed.
 - Neo off: claude.ai/code works from the GitHub repo. Merge its branch on GitHub; the next start pulls it.
