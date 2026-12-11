@@ -3,7 +3,7 @@
 ## Decisions
 - One page (decided 2026-12-10): the whole site is index.html. No sub-pages: builds.html, about.html and writing.html are gone, and so is the PDF. The only outside links are X and GitHub (no Email). The About is a short section on the home page. The one project shown is Ledger, with a short description. The Editorial look stays as it is.
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
-- Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
+- Hosting: GitHub Pages from the PUBLIC repo "Joel3407.github.io" (renamed from "site" on 2026-12-11 so the address has no /site on the end), main branch / root. Live at https://joel3407.github.io. A custom domain can come later (see Later).
 - Writing: no Writing page for now (decided 2026-12-10). The header has an "X" link and the home Elsewhere row has X, both going to Joel's X profile; the home Contents list is just Builds and About. No X embeds. Substack waits; a Writing page comes back with it (see Later).
 - Projects: Ledger is the one project shown ("Current project" block on the home page). Update it when the focus changes.
 - Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
@@ -65,6 +65,8 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - Project pages (hopper first), only if sub-pages come back.
 - Other builds (local AI, hopper, 3D printers) and a longer About, if the single page ever grows.
 - Cookie-free analytics (Cloudflare Web Analytics).
+- Custom domain (the second half of M4): buy one, add a CNAME file, DNS records, HTTPS.
+- The rest of M5: a Lighthouse (mobile) pass on the live URL, all four scores 95+.
 
 ## Status
 - M0 Setup: done (2026-12-02). Public repo github.com/Joel3407/site, branch main.
@@ -76,3 +78,5 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - Content pass 1 (2026-12-10): deleted writing.html, X link in the header and Writing link on the home page (X URL still a TODO JOEL), Substack removed, Now line and Builds order changed to Ledger (current) then local AI (next).
 - One-page simplification (2026-12-10): builds.html and about.html deleted, About and Ledger now on the home page, links cut to X and GitHub. Look unchanged. X link added later the same day (x.com/Joel43_07).
 - Removed the "Now" line (2026-12-10): it repeated the Ledger block.
+- M4 Deploy, github.io part (2026-12-11): repo renamed to Joel3407.github.io, which switched Pages on (main / root). Live at https://joel3407.github.io. Added .nojekyll. Custom domain moved to Later.
+- M5 Polish, sharing part (2026-12-11): Open Graph + X card tags, a 1200x630 og-image.png in the Editorial look, canonical link, a green "J" favicon (SVG + 32px PNG), rel="me" on the X link. The unused old logo.svg was deleted. Lighthouse pass moved to Later.

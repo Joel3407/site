@@ -111,3 +111,17 @@ The site itself is the resume, so that word never shows up for visitors. `git mv
 5. **Deleting CSS is part of the job.** When the pages went, their styles (`.card`, `.entry`, `.contents`, `.page-header`...) went too. Dead CSS still downloads and confuses you later when you can't tell what's in use.
 
 **Exercise:** In Neovim, open index.html and copy the whole `<article class="project">...</article>` block (put the cursor on line 45, type `V`, press `j` until `</article>` is selected, then `y`). Paste it below with `p`, change "Ledger" to "Local AI" and write your own one-line description. Reload and see the second project appear in the same style without touching the CSS. Undo with `u` (or keep it, if you like it).
+
+
+## Going live: GitHub Pages, the X card and a favicon
+
+**Files changed:** index.html (new tags in `<head>`, `rel="me"` on the X link), assets/img/og-image.png, assets/img/favicon.svg, assets/img/favicon-32.png (new), assets/img/logo.svg (deleted, it was unused), .nojekyll (new, empty), docs/PLAN.md. The GitHub repo was renamed from "site" to "Joel3407.github.io".
+
+**Concepts**
+1. **Open Graph tags build the link preview.** When someone pastes your URL into X, X's server downloads the page and reads the `<meta property="og:...">` tags (index.html:19-26) to build the card: title, description, image. `twitter:card` set to `summary_large_image` (index.html:28) asks for the big wide card. Without these tags, the link shows up as a bare URL.
+2. **Absolute vs relative URLs.** On the page itself, `assets/img/favicon.svg` is relative: the browser adds it to the page's address. `og:image` (index.html:23) is absolute (`https://...`) because X's server fetches the image separately and wouldn't know which address to start from.
+3. **`<link rel="...">` says how a file relates to the page.** `rel="canonical"` (index.html:10) names the one real address, `rel="icon"` (index.html:13-14) is the favicon, and `type=` lets the browser skip a format it can't use and move on to the next one.
+4. **`rel="me"` on a link** (index.html:43) says "the profile on the other end is also me". It costs nothing and ties the site to your X account.
+5. **A special repo name.** A repo called `<username>.github.io` is served at the root of `https://<username>.github.io`. The empty `.nojekyll` file tells GitHub to serve the files exactly as they are, without running its Jekyll tool on them first.
+
+**Exercise:** In Neovim, open index.html and go to line 21 (`:21`). Copy the `og:title` line with `yy`, paste it with `p`, and change it into an `og:site_name` tag with the content "Joel Boese". Then pretend a second page exists: in a scratch buffer (`:enew`), write by hand the five og tags (type, url, title, description, image) for `https://joel3407.github.io/ledger.html`, with absolute URLs everywhere. Throw the buffer away with `:bd!`.

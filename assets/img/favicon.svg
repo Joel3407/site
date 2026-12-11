@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Favicon: a forest-green tile with a paper-colored "J".
+       The J is drawn as a stroke, not typed text: a favicon can't
+       load the site's web fonts, so text would fall back to any font. -->
+  <rect width="32" height="32" rx="6" fill="#46634D"/>
+  <path d="M19 7V20Q19 25 14 25H10" fill="none" stroke="#F3EEE4" stroke-width="4" stroke-linecap="round"/>
+</svg>

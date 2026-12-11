@@ -6,6 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joel Boese</title>
   <meta name="description" content="Joel Boese: I build software and hardware projects. Right now: Ledger.">
+  <!-- The one true address of this page, so search engines don't count copies separately -->
+  <link rel="canonical" href="https://joel3407.github.io/">
+
+  <!-- Favicon: browsers that understand SVG use the first; older ones fall back to the PNG -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+
+  <!-- Link-preview card. X, iMessage, Discord etc. read these tags when someone
+       pastes the URL and build a card from them. The image URL must be absolute:
+       their servers fetch it on their own, without knowing which page it came from. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joel3407.github.io/">
+  <meta property="og:title" content="Joel Boese">
+  <meta property="og:description" content="I build cool software and hardware projects. Right now: Ledger.">
+  <meta property="og:image" content="https://joel3407.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="hey there. Joel Boese: I build cool software and hardware projects.">
+  <!-- X's own tags: "summary_large_image" means the big wide card, not the small square one -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Joel43_07">
+
   <link rel="stylesheet" href="css/style.css?v=36">
 </head>
 <body>
@@ -17,7 +39,8 @@
   <header class="site-header container rise">
     <a class="wordmark" href="index.html">Joel Boese</a>
     <nav class="site-nav" aria-label="Elsewhere">
-      <a href="https://x.com/Joel43_07">X <span aria-hidden="true">↗</span></a>
+      <!-- rel="me" says "this profile is also me": it links the site and the account -->
+      <a href="https://x.com/Joel43_07" rel="me">X <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/Joel3407">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
