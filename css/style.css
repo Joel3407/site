@@ -132,7 +132,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .site-nav { display: flex; gap: 1.5rem; font-size: .9rem; }
 .site-nav a { text-decoration: none; }
 
-/* Small uppercase label above a block ("About", "Now"...).
+/* Small uppercase label above a block ("About", "Current project").
    all-small-caps + letter-spacing is the magazine look. */
 .label {
   margin-bottom: 1.25rem;
@@ -194,11 +194,6 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   font-size: 1.5rem;
   line-height: 1.4;
 }
-.hero .lead { margin-bottom: 1.5rem; }
-
-/* "Now" line: a size up from small print, so it reads as part of the intro */
-.now { font-size: 1.2rem; color: var(--muted); }
-.now .label { display: inline; margin: 0 .85rem 0 0; font-size: 1rem; color: var(--accent); }
 
 /* Paragraphs set in the serif, for the "story" parts */
 .prose p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; }

@@ -5,7 +5,7 @@
 - Stack: hand-written HTML + CSS, vanilla JS only where needed. No build step.
 - Hosting: GitHub Pages from a PUBLIC repo named "site", main branch / root. Custom domain added in M4.
 - Writing: no Writing page for now (decided 2026-12-10). The header has an "X" link and the home Elsewhere row has X, both going to Joel's X profile; the home Contents list is just Builds and About. No X embeds. Substack waits; a Writing page comes back with it (see Later).
-- Projects: Ledger is the one project shown (Now line + "Current project" block on the home page). Update both when the focus changes.
+- Projects: Ledger is the one project shown ("Current project" block on the home page). Update it when the focus changes.
 - Look (M2): black and white, clean, retro polish. Joel chose one direction to build and tweak, instead of 3 mock-ups.
 - Look (M2d, current): "Editorial", chosen by Joel from three takes (A, B, C) on 2026-12-09. Cream/Scandinavian: warm paper (#F3EEE4), warm near-black ink, one forest-green accent (#46634D), hairline rules, lots of air, one narrow 40rem column. Newsreader (serif) for big words and stories, Hanken Grotesk (sans) for small labels and menus. Self-hosted in assets/fonts/. Light theme only: no dark mode. No background pattern. Replaces the M2b "Japan tech" look, its Plex fonts, the plane-sketch background and the Night theme. Sizes are in rem with a fluid root size (from M2c).
 - Name: "Joel Boese" is the logo (a serif wordmark in the header of every page). The home page's big headline is just "hey there", so the name isn't shouted twice.
@@ -14,7 +14,7 @@
 - No "resume"/"CV" anywhere a visitor sees it: the site is the resume. The About is a short first-person section on the home page.
 
 ## Page
-- index.html, the only page: header with the "Joel Boese" logo and X / GitHub links. Then a big typed "hey there", the one-line tagline, a "Now" line, a short About, a "Current project" block (Ledger + one line), and a plain "© 2026 Joel Boese" footer.
+- index.html, the only page: header with the "Joel Boese" logo and X / GitHub links. Then a big typed "hey there", the one-line tagline, a short About, a "Current project" block (Ledger + one line), and a plain "© 2026 Joel Boese" footer.
 (History: M2 split the site into Builds / Writing / About pages; on 2026-12-10 it went back to one page.)
 
 ## Milestones
@@ -75,3 +75,4 @@ Still open (small): Joel's further tweaks after living with it; 375px/1440px wer
 - M2d Redesign: done (2026-12-09). Cream "Editorial" look (take A) on all four pages; the name is the logo and the home headline is "hey there". Light theme only. Old spec-sheet look, Plex fonts, background and Night theme removed. Next: M3 Content (Joel fills docs/CONTENT-NOTES.md and drops photos in inbox/).
 - Content pass 1 (2026-12-10): deleted writing.html, X link in the header and Writing link on the home page (X URL still a TODO JOEL), Substack removed, Now line and Builds order changed to Ledger (current) then local AI (next).
 - One-page simplification (2026-12-10): builds.html and about.html deleted, About and Ledger now on the home page, links cut to X and GitHub. Look unchanged. X URL is still a TODO JOEL.
+- Removed the "Now" line (2026-12-10): it repeated the Ledger block.
